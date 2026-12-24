@@ -16,7 +16,7 @@ func _physics_process(delta: float) -> void:
 			#don't suffer, i know this is spagetti, just write below the transitions.
 			#please accept my apologiseing ): myself...
 			if (self.position == Vector2(180, 120)): #from here
-				tween.tween_property(self, "position", Vector2(540, 120), 1); #to here               p.s. sorry ＞︿＜
+				tween.tween_property(self, "position", Vector2(540, 120), 1); #to here                p.s sorry ＞︿＜
 			elif (self.position == Vector2(540, 120)):
 				tween.tween_property(self, "position", Vector2(180, 120), 1);
 			can_transition = false;

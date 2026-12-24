@@ -38,10 +38,6 @@ folder_colors={
 "res://sprites/": "orange"
 }
 
-[gui]
-
-theme/custom_font="uid://6i3efp8qmr0b"
-
 [input]
 
 ui_left={
