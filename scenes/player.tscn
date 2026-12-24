@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://4jeo1bb6dxyq"]
+
+[ext_resource type="Script" uid="uid://dt8n6mcpg3avc" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://d4nv4sbfrd2wt" path="res://sprites/player/player.png" id="2_g2els"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhqgy"]
+size = Vector2(6, 11)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g2els"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_g2els")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="player" type="CharacterBody2D" unique_id=1161442682]
+script = ExtResource("1_3vyb7")
+max_speed = 100.0
+accelaration = 10.0
+friction = 20.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=351608604]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_qhqgy")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=302260821]
+sprite_frames = SubResource("SpriteFrames_g2els")
+offset = Vector2(0, -8)
+
+[node name="coyote timer" type="Timer" parent="." unique_id=2113451917]
+wait_time = 0.14
+one_shot = true
+
+[node name="jump buffer timer" type="Timer" parent="." unique_id=487534870]
+wait_time = 0.15
+one_shot = true
