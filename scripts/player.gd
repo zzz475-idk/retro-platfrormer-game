@@ -2,6 +2,7 @@ extends CharacterBody2D;
 
 @onready var coyote_timer: Timer = $"coyote timer";
 @onready var jump_buffer_timer: Timer = $"jump buffer timer";
+@onready var animations: AnimatedSprite2D = $animations;
 
 @export var max_speed: float;
 @export var accelaration: float;
@@ -16,6 +17,7 @@ var coyote_time_activated: bool;
 func _physics_process(delta: float) -> void:
 	movement(delta);
 	jumping_and_falling(delta);
+	animation();
 	
 
 func movement(delta: float) -> void:
@@ -51,4 +53,9 @@ func jumping_and_falling(delta: float):
 		coyote_time_activated = true;
 	
 	velocity.y += gravity;
-	
+
+func animation() -> void:
+	if (velocity.x > 0):
+		animations.flip_h = false;
+	if (velocity.x < 0):
+		animations.flip_h = true;

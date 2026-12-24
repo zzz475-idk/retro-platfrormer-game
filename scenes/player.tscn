@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://d4nv4sbfrd2wt" path="res://sprites/player/player.png" id="2_g2els"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qhqgy"]
-size = Vector2(6, 11)
+size = Vector2(8, 11)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g2els"]
 animations = [{
@@ -27,7 +27,7 @@ friction = 20.0
 position = Vector2(0, -1.5)
 shape = SubResource("RectangleShape2D_qhqgy")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=302260821]
+[node name="animations" type="AnimatedSprite2D" parent="." unique_id=302260821]
 sprite_frames = SubResource("SpriteFrames_g2els")
 offset = Vector2(0, -8)
 

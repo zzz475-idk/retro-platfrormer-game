@@ -6,7 +6,6 @@ var tween_created: bool = false;
 
 func _physics_process(delta: float) -> void:
 	
-	
 	if (player.position.x > marker_2d.position.x):
 		if (tween_created == false):
 			var tween: Tween = create_tween();
