@@ -57,5 +57,9 @@ func jumping_and_falling(delta: float):
 func animation() -> void:
 	if (velocity.x > 0):
 		animations.flip_h = false;
-	if (velocity.x < 0):
+		animations.play("move");
+	elif (velocity.x < 0):
+		animations.play("move");
 		animations.flip_h = true;
+	else:
+		animations.play("idle");
