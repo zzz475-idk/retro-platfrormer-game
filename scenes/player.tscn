@@ -1,16 +1,89 @@
 [gd_scene format=3 uid="uid://4jeo1bb6dxyq"]
 
 [ext_resource type="Script" uid="uid://dt8n6mcpg3avc" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://cl1u3dew4iyg7" path="res://sprites/player/death/player death1.png" id="2_a38lo"]
 [ext_resource type="Texture2D" uid="uid://d4fgjp3k4xnw6" path="res://sprites/player/idle/player1.png" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://d4nv4sbfrd2wt" path="res://sprites/player/player.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://djj4qeg8g6anw" path="res://sprites/player/death/player death2.png" id="3_4ni07"]
 [ext_resource type="Texture2D" uid="uid://caemg55p0wdpp" path="res://sprites/player/idle/player2.png" id="3_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://0b8clwum1djw" path="res://sprites/player/death/player death3.png" id="4_l71n6"]
 [ext_resource type="Texture2D" uid="uid://c5ohlpkpotswc" path="res://sprites/player/idle/player3.png" id="4_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://dy8rrvpwnod5i" path="res://sprites/player/death/player death4.png" id="5_ke2ow"]
+[ext_resource type="Texture2D" uid="uid://ffpcvlw8wor4" path="res://sprites/player/death/player death5.png" id="6_ujl30"]
+[ext_resource type="Texture2D" uid="uid://cc77kfys5ubb7" path="res://sprites/player/death/player death6.png" id="7_31cv2"]
+[ext_resource type="Texture2D" uid="uid://ctfie6autel0b" path="res://sprites/player/death/player death7.png" id="8_pf23h"]
+[ext_resource type="Texture2D" uid="uid://dcuybaqr3epph" path="res://sprites/player/death/player death8.png" id="9_dt7fs"]
+[ext_resource type="Texture2D" uid="uid://by6i8pvpjqdx0" path="res://sprites/player/death/player death9.png" id="10_wqfne"]
+[ext_resource type="Texture2D" uid="uid://cd750wpvstvtc" path="res://sprites/player/death/player death10.png" id="11_wnwbv"]
+[ext_resource type="Texture2D" uid="uid://c630ew2vixm2p" path="res://sprites/player/death/player death11.png" id="12_gl8cc"]
+[ext_resource type="Texture2D" uid="uid://b6ecpeeqrfmty" path="res://sprites/player/death/player death12.png" id="13_487ah"]
+[ext_resource type="Texture2D" uid="uid://c1cj7obfrs757" path="res://sprites/player/death/player death13.png" id="14_md1ol"]
+[ext_resource type="Texture2D" uid="uid://dx3dty8k7uymx" path="res://sprites/player/death/player death14.png" id="15_bj30b"]
+[ext_resource type="Texture2D" uid="uid://btcqsmtijm7sc" path="res://sprites/player/death/player death15.png" id="16_jc3p3"]
+[ext_resource type="Texture2D" uid="uid://ldv6hhu2xopo" path="res://sprites/player/death/player death16.png" id="17_hax0n"]
+[ext_resource type="Texture2D" uid="uid://dpyqh0nc0o1vy" path="res://sprites/player/death/player death17.png" id="18_t4otl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qhqgy"]
 size = Vector2(8, 11)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g2els"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_a38lo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_4ni07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_l71n6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ke2ow")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_ujl30")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_31cv2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_pf23h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_dt7fs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_wqfne")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_wnwbv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_gl8cc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_487ah")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_md1ol")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_bj30b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_jc3p3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_hax0n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_t4otl")
+}],
+"loop": 0,
+"name": &"end",
+"speed": 11.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("2_dqkch")
@@ -50,8 +123,7 @@ shape = SubResource("RectangleShape2D_qhqgy")
 
 [node name="animations" type="AnimatedSprite2D" parent="." unique_id=302260821]
 sprite_frames = SubResource("SpriteFrames_g2els")
-animation = &"idle"
-frame_progress = 0.9594186
+animation = &"end"
 offset = Vector2(0, -8)
 
 [node name="coyote timer" type="Timer" parent="." unique_id=2113451917]

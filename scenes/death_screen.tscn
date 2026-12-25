@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://citt4lpsob7w2"]
+
+[ext_resource type="Script" uid="uid://cnbd8ipvwlmpk" path="res://scripts/death_screen.gd" id="1_uyutr"]
+
+[node name="death screen" type="Node2D" unique_id=239215233]
+script = ExtResource("1_uyutr")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=305873860]
+
+[node name="top" type="ColorRect" parent="CanvasLayer" unique_id=1499063852]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+color = Color(0, 0, 0, 1)
+
+[node name="bottom" type="ColorRect" parent="CanvasLayer" unique_id=215208987]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0, 0, 0, 1)

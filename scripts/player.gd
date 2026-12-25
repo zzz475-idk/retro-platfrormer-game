@@ -12,12 +12,17 @@ extends CharacterBody2D;
 @export var max_gravity: float;
 var can_move: bool = true;
 var coyote_time_activated: bool;
+var dead: bool = false;
 
+
+
+signal death;
 
 func _physics_process(delta: float) -> void:
 	movement(delta);
 	jumping_and_falling(delta);
 	animation();
+	passing_away();
 	
 
 func movement(delta: float) -> void:
@@ -25,7 +30,11 @@ func movement(delta: float) -> void:
 	
 	var x_input: float = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left");
 	var velocity_weight: float = delta * (accelaration if x_input else friction);
-	velocity.x = lerp(velocity.x, x_input * max_speed, velocity_weight);
+	
+	if (can_move == true):
+		velocity.x = lerp(velocity.x, x_input * max_speed, velocity_weight);
+	else:
+		velocity.x = lerp(velocity.x, 0.0, velocity_weight * 1.5);
 	
 
 func jumping_and_falling(delta: float):
@@ -55,11 +64,34 @@ func jumping_and_falling(delta: float):
 	velocity.y += gravity;
 
 func animation() -> void:
-	if (velocity.x > 0):
-		animations.play("move");
-		animations.flip_h = false;
-	if (velocity.x < 0):
-		animations.play("move");
-		animations.flip_h = true;
+	if (dead == false):
+		if (velocity.x > 0):
+			animations.play("move");
+			animations.flip_h = false;
+		if (velocity.x < 0):
+			animations.play("move");
+			animations.flip_h = true;
+		else:
+			animations.play("idle");
+		
+	
 	else:
-		animations.play("idle");
+		animations.play("end");
+		
+		
+		
+
+func passing_away() -> void:
+	if (dead == true):
+		can_move = false;
+		await(get_tree().create_timer(1.5).timeout);
+		self.visible = false;
+		
+		DeathScreen.play_animation();
+		
+		
+
+func _on_death() -> void:
+	if (dead == false):
+		dead = true;
+	
