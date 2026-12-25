@@ -17,6 +17,10 @@ run/max_fps=60
 boot_splash/show_image=false
 config/icon="res://icon.svg"
 
+[autoload]
+
+WorldEnvironmentGlobal="*uid://ds5u5vtn7jpks"
+
 [display]
 
 window/size/viewport_width=360
@@ -24,6 +28,7 @@ window/size/viewport_height=240
 window/size/borderless=true
 window/hdr/request_hdr_output=true
 window/stretch/mode="canvas_items"
+mouse_cursor/custom_image="uid://cs28ufrf7vfan"
 
 [editor_plugins]
 

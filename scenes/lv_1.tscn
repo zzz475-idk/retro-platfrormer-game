@@ -109,14 +109,6 @@ texture = ExtResource("1_oca3w")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_8v11x")
 
-[sub_resource type="Environment" id="Environment_g4v7s"]
-background_mode = 3
-tonemap_mode = 3
-tonemap_white = 16.0
-glow_enabled = true
-glow_intensity = 0.1
-glow_bloom = 1.0
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_leip0"]
 texture = ExtResource("2_pwd3i")
 0:0/0 = 0
@@ -226,9 +218,6 @@ script = ExtResource("2_leip0")
 wait_time = 1.7999999999999998
 one_shot = true
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1336556551]
-environment = SubResource("Environment_g4v7s")
-
 [node name="decoration" type="TileMapLayer" parent="." unique_id=413175270]
 tile_map_data = PackedByteArray("AAANAAAAAAACAAEAAAAAAAgAAAACAAEAAAAiAAsAAAACAAEAAAAqAAUAAAACAAEAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAEAAAAFAAcAAAABAAAAAAAFAAgAAAABAAEAAAAgAAcAAAABAAAAAAAgAAgAAAABAAEAAAAfAAcAAAAAAAAAAAAfAAgAAAAAAAEAAAADAAgAAAADAAEAAAADAAMAAAADAAEAAFAiAAMAAAADAAEAADAiAAgAAAADAAEAAGAKAAgAAAADAAIAAAAhAAgAAAADAAIAAAAiAAQAAAADAAEAADAYAAQAAAADAAEAACAUAAMAAAADAAEAADA=")
 tile_set = SubResource("TileSet_yf5fn")
@@ -264,6 +253,7 @@ shape = SubResource("RectangleShape2D_g4v7s")
 script = ExtResource("6_1pmvt")
 
 [node name="secret" type="RichTextLabel" parent="secret easter egg" unique_id=270368138]
+modulate = Color(1, 1, 1, 0)
 offset_left = 168.0
 offset_top = 88.0
 offset_right = 216.0
@@ -278,6 +268,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="teto" type="RichTextLabel" parent="secret easter egg" unique_id=778359225]
+modulate = Color(1, 1, 1, 0)
 offset_left = 184.0
 offset_top = 96.0
 offset_right = 201.0
@@ -296,7 +287,6 @@ autostart = true
 [node name="teto sfx" type="AudioStreamPlayer2D" parent="secret easter egg" unique_id=209094298]
 position = Vector2(192, 104)
 stream = ExtResource("7_xxrxr")
-volume_db = 5.0
 
 [connection signal="timeout" from="Camera2D/transition cooldown" to="Camera2D" method="_on_transition_cooldown_timeout"]
 [connection signal="body_entered" from="Area2D" to="Camera2D" method="_on_area_2d_body_entered"]

@@ -11,13 +11,26 @@ var down_count: int = 0;
 var left_count: int = 0;
 var right_count: int = 0;
 var secret_passed: bool = false;
+var tween_created: bool = false;
+var tween2_created: bool = false;
 
 
 func _physics_process(delta: float) -> void:
 	if (timer_passed == true):
 		
-		secret.visible = true;
-		teto.visible = true;
+		if (tween_created == false):
+			var tween: Tween = create_tween();
+			tween.set_trans(Tween.TRANS_EXPO);
+			tween.tween_property(secret, "modulate", Color("f0f6f0"), 2);
+			await(get_tree().create_timer(2).timeout);
+			tween_created = true;
+		
+		if (tween2_created == false):
+			var tween2: Tween = create_tween();
+			tween2.set_trans(Tween.TRANS_EXPO);
+			tween2.tween_property(teto, "modulate", Color("f0f6f0"), 2);
+			await(get_tree().create_timer(2).timeout);
+			tween2_created = true;
 		
 		if (Input.is_action_just_pressed("ui_up")):
 			if (up_count != 2):
@@ -53,10 +66,6 @@ func _physics_process(delta: float) -> void:
 			teto_sfx.play();
 		
 		
-	else:
-		
-		secret.visible = false;
-		teto.visible = false;
 
 
 func _on_secret_timer_timeout() -> void:
