@@ -170,6 +170,38 @@ texture = ExtResource("2_pwd3i")
 [sub_resource type="TileSet" id="TileSet_yf5fn"]
 sources/0 = SubResource("TileSetAtlasSource_leip0")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxrxr"]
+atlas = ExtResource("2_pwd3i")
+region = Rect2(128, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4l74e"]
+atlas = ExtResource("2_pwd3i")
+region = Rect2(144, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u2bev"]
+atlas = ExtResource("2_pwd3i")
+region = Rect2(160, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_xxrxr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4l74e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u2bev")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4l74e")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yf5fn"]
 shader = ExtResource("5_6h4se")
 shader_parameter/spawn_box = Vector2(450, 10)
@@ -219,8 +251,14 @@ wait_time = 1.7999999999999998
 one_shot = true
 
 [node name="decoration" type="TileMapLayer" parent="." unique_id=413175270]
-tile_map_data = PackedByteArray("AAANAAAAAAACAAEAAAAAAAgAAAACAAEAAAAiAAsAAAACAAEAAAAqAAUAAAACAAEAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAEAAAAFAAcAAAABAAAAAAAFAAgAAAABAAEAAAAgAAcAAAABAAAAAAAgAAgAAAABAAEAAAAfAAcAAAAAAAAAAAAfAAgAAAAAAAEAAAADAAgAAAADAAEAAAADAAMAAAADAAEAAFAiAAMAAAADAAEAADAiAAgAAAADAAEAAGAKAAgAAAADAAIAAAAhAAgAAAADAAIAAAAiAAQAAAADAAEAADAYAAQAAAADAAEAACAUAAMAAAADAAEAADA=")
+tile_map_data = PackedByteArray("AAANAAAAAAACAAEAAAAAAAgAAAACAAEAAAAiAAsAAAACAAEAAAAqAAUAAAACAAEAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAEAAAAFAAcAAAABAAAAAAAFAAgAAAABAAEAAAAgAAcAAAABAAAAAAAgAAgAAAABAAEAAAAfAAcAAAAAAAAAAAAfAAgAAAAAAAEAAAADAAgAAAADAAEAAAADAAMAAAADAAEAAFAiAAMAAAADAAEAADAiAAgAAAADAAEAAGAKAAgAAAADAAIAAAAhAAgAAAADAAIAAAAiAAQAAAADAAEAADAYAAQAAAADAAEAACAUAAMAAAADAAEAADAVAAgAAAAEAAIAAAAaAAgAAAAFAAIAAAA=")
 tile_set = SubResource("TileSet_yf5fn")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="decoration" unique_id=1720389745]
+position = Vector2(264, 136)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+frame_progress = 0.56145006
 
 [node name="player" parent="." unique_id=1161442682 instance=ExtResource("2_8v11x")]
 position = Vector2(88, 139)
