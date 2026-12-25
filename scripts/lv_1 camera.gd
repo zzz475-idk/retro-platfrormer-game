@@ -21,8 +21,10 @@ func _physics_process(delta: float) -> void:
 				tween.tween_property(self, "position", Vector2(180, 120), 1);
 			can_transition = false;
 			transition_cooldown.start();
+			player.process_mode = Node.PROCESS_MODE_PAUSABLE;
 			get_tree().paused = true;
 			await(get_tree().create_timer(1.5).timeout);
+			player.process_mode = Node.PROCESS_MODE_ALWAYS;
 			get_tree().paused = false;
 
 

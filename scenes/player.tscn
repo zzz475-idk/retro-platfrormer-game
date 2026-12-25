@@ -16,6 +16,9 @@ animations = [{
 "texture": ExtResource("2_dqkch")
 }, {
 "duration": 1.0,
+"texture": ExtResource("2_dqkch")
+}, {
+"duration": 1.0,
 "texture": ExtResource("3_qlg0r")
 }, {
 "duration": 1.0,
@@ -23,7 +26,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 5.0
+"speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -35,6 +38,7 @@ animations = [{
 }]
 
 [node name="player" type="CharacterBody2D" unique_id=1161442682]
+process_mode = 3
 script = ExtResource("1_3vyb7")
 max_speed = 100.0
 accelaration = 10.0
@@ -47,7 +51,7 @@ shape = SubResource("RectangleShape2D_qhqgy")
 [node name="animations" type="AnimatedSprite2D" parent="." unique_id=302260821]
 sprite_frames = SubResource("SpriteFrames_g2els")
 animation = &"idle"
-frame_progress = 0.8120518
+frame_progress = 0.9594186
 offset = Vector2(0, -8)
 
 [node name="coyote timer" type="Timer" parent="." unique_id=2113451917]
