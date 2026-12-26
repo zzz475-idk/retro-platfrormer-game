@@ -59,6 +59,9 @@ size = Vector2(8, 11)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("14_ua5cf")
+}, {
+"duration": 1.0,
 "texture": ExtResource("2_2gdjj")
 }, {
 "duration": 1.0,
@@ -97,7 +100,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("14_ua5cf")
 }, {
-"duration": 100.0,
+"duration": 10000.0,
 "texture": ExtResource("15_51ujp")
 }],
 "loop": 0,
@@ -250,7 +253,6 @@ shape = SubResource("RectangleShape2D_qhqgy")
 [node name="animations" type="AnimatedSprite2D" parent="." unique_id=302260821]
 sprite_frames = SubResource("SpriteFrames_g2els")
 animation = &"celeste down"
-frame_progress = 0.4449467
 offset = Vector2(0, -8)
 
 [node name="coyote timer" type="Timer" parent="." unique_id=2113451917]

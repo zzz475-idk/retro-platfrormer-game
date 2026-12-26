@@ -203,6 +203,10 @@ animations = [{
 "speed": 4.0
 }]
 
+[sub_resource type="LabelSettings" id="LabelSettings_4l74e"]
+font_size = 6
+font_color = Color(0.99607843, 1, 0.9843137, 1)
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u2bev"]
 texture = ExtResource("2_pwd3i")
 10:4/0 = 0
@@ -299,6 +303,9 @@ shader_parameter/rotate_with_sway_amount = 0.2
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(1, 32)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4l74e"]
+size = Vector2(15, 20)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u2bev"]
 size = Vector2(39, 3)
 
@@ -317,7 +324,7 @@ wait_time = 1.6
 one_shot = true
 
 [node name="decoration behind player" type="TileMapLayer" parent="." unique_id=413175270]
-tile_map_data = PackedByteArray("AAANAAAAAAACAAEAAAAAAAgAAAACAAEAAAAiAAsAAAACAAEAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAEAAAAFAAcAAAABAAAAAAAFAAgAAAABAAEAAAADAAgAAAADAAEAAAADAAMAAAADAAEAAFAYAAQAAAADAAEAACAUAAMAAAADAAEAADAVAAgAAAAEAAIAAAAaAAgAAAAFAAIAAAAuAAUAAAADAAEAACA9AAIAAAACAAIAAAA2AA0AAAACAAEAAAAXAA0AAAACAAEAAAAqAAAAAAACAAIAAAA4AAgAAAAAAAEAAAA4AAcAAAAAAAAAAAA5AAcAAAABAAAAAAA5AAgAAAABAAEAAAA7AAUAAAADAAEAADA7AAgAAAADAAEAABAqAAQAAAADAAEAADA8AA4AAAADAAEAADA6AA4AAAADAAEAACADAAsAAAADAAEAAHAoAA0AAAADAAEAABAXAAIAAAADAAEAACAAAAoAAAADAAEAAAAFAA4AAAADAAEAAAAlAA8AAAADAAEAABA=")
+tile_map_data = PackedByteArray("AAANAAAAAAACAAEAAAAAAAgAAAACAAEAAAAiAAsAAAACAAEAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAEAAAAFAAcAAAABAAAAAAAFAAgAAAABAAEAAAADAAgAAAADAAEAAAADAAMAAAADAAEAAFAYAAQAAAADAAEAACAUAAMAAAADAAEAADAVAAgAAAAEAAIAAAAaAAgAAAAFAAIAAAAuAAUAAAADAAEAACA9AAIAAAACAAIAAAA2AA0AAAACAAEAAAAXAA0AAAACAAEAAAAqAAAAAAACAAIAAAA4AAgAAAAAAAEAAAA4AAcAAAAAAAAAAAA5AAcAAAABAAAAAAA5AAgAAAABAAEAAAA7AAUAAAADAAEAADA7AAgAAAADAAEAABAqAAQAAAADAAEAADA8AA4AAAADAAEAADA6AA4AAAADAAEAACADAAsAAAADAAEAAHAoAA0AAAADAAEAABAXAAIAAAADAAEAACAAAAoAAAADAAEAAAAFAA4AAAADAAEAAAAlAA8AAAADAAEAABANAAgAAAAHAAQAAAAMAAYAAAAGAAIAAAAMAAcAAAAGAAMAAAAMAAgAAAAGAAQAAAANAAYAAAAHAAIAAAANAAcAAAAHAAMAAAAOAAYAAAAIAAIAAAAOAAcAAAAIAAMAAAAOAAgAAAAIAAQAAAA=")
 tile_set = SubResource("TileSet_yf5fn")
 
 [node name="grass" type="AnimatedSprite2D" parent="decoration behind player" unique_id=1720389745]
@@ -331,6 +338,19 @@ position = Vector2(792, 136)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame_progress = 0.85716486
+
+[node name="Label" type="Label" parent="decoration behind player" unique_id=27037281]
+offset_left = 193.0
+offset_top = 104.0
+offset_right = 239.0
+offset_bottom = 138.0
+text = "press
+↑↓←→
+to move"
+label_settings = SubResource("LabelSettings_4l74e")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
 [node name="player" parent="." unique_id=1161442682 instance=ExtResource("2_8v11x")]
 position = Vector2(88, 139)
@@ -397,6 +417,14 @@ process_mode = 3
 process_mode = 3
 position = Vector2(722, 128)
 shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="exit" type="Area2D" parent="." unique_id=1597129843]
+process_mode = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="exit" unique_id=1711921679]
+process_mode = 3
+position = Vector2(919.5, 134)
+shape = SubResource("RectangleShape2D_4l74e")
 
 [node name="secret easter egg" type="Node2D" parent="." unique_id=1325290270]
 script = ExtResource("6_1pmvt")
