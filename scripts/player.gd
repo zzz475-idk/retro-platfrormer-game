@@ -10,13 +10,18 @@ extends CharacterBody2D;
 @export var jump_height: float;
 @export var gravity: float;
 @export var max_gravity: float;
-var can_move: bool = true;
+var can_move: bool = false;
 var coyote_time_activated: bool;
 var dead: bool = false;
 
 
 
 signal death;
+
+func _ready() -> void:
+	DeathScreen.play_spawn_animation();
+	await(get_tree().create_timer(1.0).timeout);
+	can_move = true;
 
 func _physics_process(delta: float) -> void:
 	movement(delta);
@@ -87,7 +92,7 @@ func passing_away() -> void:
 		await(get_tree().create_timer(1.5).timeout);
 		self.visible = false;
 		
-		DeathScreen.play_animation();
+		DeathScreen.play_death_animation();
 		
 		
 
