@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://chpjrci4vjm68"]
+
+[node name="borders" type="CanvasLayer" unique_id=1872992241]
+layer = 2
+
+[node name="ReferenceRect" type="ReferenceRect" parent="." unique_id=155959423]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+border_color = Color(0.99607843, 1, 0.9843137, 1)
+border_width = 4.0
+editor_only = false

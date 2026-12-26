@@ -14,13 +14,16 @@ config/name="retro game"
 run/main_scene="uid://cks70scooweby"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 run/max_fps=60
+boot_splash/bg_color=Color(0, 0, 0, 1)
 boot_splash/show_image=false
+boot_splash/use_filter=false
 config/icon="res://icon.svg"
 
 [autoload]
 
 WorldEnvironmentGlobal="*uid://ds5u5vtn7jpks"
 DeathScreen="*uid://citt4lpsob7w2"
+Border="*uid://chpjrci4vjm68"
 
 [display]
 

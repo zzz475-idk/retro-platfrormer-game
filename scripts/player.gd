@@ -14,6 +14,7 @@ var can_move: bool = false;
 var can_jump: bool = false;
 var coyote_time_activated: bool;
 var dead: bool = false;
+var spawned: bool = false
 
 
 
@@ -22,6 +23,7 @@ signal death;
 func _ready() -> void:
 	DeathScreen.play_spawn_animation();
 	await(get_tree().create_timer(1.0).timeout);
+	spawned = true;
 	can_move = true;
 	can_jump = true;
 
@@ -73,16 +75,17 @@ func jumping_and_falling(delta: float):
 
 func animation() -> void:
 	if (dead == false):
-		if (velocity.x > 0):
-			animations.play("move");
-			animations.flip_h = false;
-		if (velocity.x < 0):
-			animations.play("move");
-			animations.flip_h = true;
+		if (spawned == true):
+			if (velocity.x > 0):
+				animations.play("move");
+				animations.flip_h = false;
+			if (velocity.x < 0):
+				animations.play("move");
+				animations.flip_h = true;
+			else:
+				animations.play("idle");
 		else:
-			animations.play("idle");
-		
-	
+			animations.play("spawn");
 	else:
 		animations.play("end");
 		
