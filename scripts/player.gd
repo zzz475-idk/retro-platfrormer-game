@@ -2,6 +2,8 @@ extends CharacterBody2D;
 
 @onready var coyote_timer: Timer = $"coyote timer";
 @onready var jump_buffer_timer: Timer = $"jump buffer timer";
+@onready var time_stopping_timer: Timer = $"time stopping timer";
+@onready var time_stopping_cooldown: Timer = $"time stopping cooldown";
 @onready var animations: AnimatedSprite2D = $animations;
 
 @export var max_speed: float;
@@ -84,6 +86,9 @@ func animation() -> void:
 			if (velocity.x < 0):
 				animations.play("move");
 				animations.flip_h = true;
+			elif (Input.is_action_pressed("ui_down")):
+				if (is_on_floor()):
+					animations.play("celeste down");
 			else:
 				animations.play("idle");
 		else:
@@ -109,3 +114,14 @@ func time_stopping() -> void:
 		if (can_time_stop == true):
 			get_tree().paused = !get_tree().paused;
 			PhysicsServer2D.set_active(true);
+			time_stopping_timer.start();
+
+
+func _on_time_stopping_timer_timeout() -> void:
+	get_tree().paused = false;
+	can_time_stop = false;
+	time_stopping_cooldown.start();
+
+
+func _on_time_stopping_cooldown_timeout() -> void:
+	can_time_stop = true;
