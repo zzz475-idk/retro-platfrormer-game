@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://btcqsmtijm7sc" path="res://sprites/player/death/player death15.png" id="16_jc3p3"]
 [ext_resource type="Texture2D" uid="uid://ldv6hhu2xopo" path="res://sprites/player/death/player death16.png" id="17_hax0n"]
 [ext_resource type="Texture2D" uid="uid://dpyqh0nc0o1vy" path="res://sprites/player/death/player death17.png" id="18_t4otl"]
+[ext_resource type="Texture2D" uid="uid://btxtr0xke3rt3" path="res://sprites/player/death/player death18.png" id="19_hax0n"]
 [ext_resource type="Texture2D" uid="uid://ep5tghuyha0x" path="res://sprites/player/spawn/player spawn1.png" id="23_jc3p3"]
 [ext_resource type="Texture2D" uid="uid://blpg47jqiw5tu" path="res://sprites/player/spawn/player spawn2.png" id="24_hax0n"]
 [ext_resource type="Texture2D" uid="uid://casx1ni75icgr" path="res://sprites/player/spawn/player spawn3.png" id="25_t4otl"]
@@ -93,10 +94,13 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("18_t4otl")
+}, {
+"duration": 8.0,
+"texture": ExtResource("19_hax0n")
 }],
 "loop": 0,
 "name": &"end",
-"speed": 11.0
+"speed": 13.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -184,7 +188,7 @@ shape = SubResource("RectangleShape2D_qhqgy")
 
 [node name="animations" type="AnimatedSprite2D" parent="." unique_id=302260821]
 sprite_frames = SubResource("SpriteFrames_g2els")
-animation = &"spawn"
+animation = &"end"
 offset = Vector2(0, -8)
 
 [node name="coyote timer" type="Timer" parent="." unique_id=2113451917]
