@@ -11,6 +11,7 @@ extends CharacterBody2D;
 @export var gravity: float;
 @export var max_gravity: float;
 var can_move: bool = false;
+var can_jump: bool = false;
 var coyote_time_activated: bool;
 var dead: bool = false;
 
@@ -22,6 +23,7 @@ func _ready() -> void:
 	DeathScreen.play_spawn_animation();
 	await(get_tree().create_timer(1.0).timeout);
 	can_move = true;
+	can_jump = true;
 
 func _physics_process(delta: float) -> void:
 	movement(delta);
@@ -61,10 +63,11 @@ func jumping_and_falling(delta: float):
 			jump_buffer_timer.start();
 	
 	if (!(jump_buffer_timer.is_stopped()) && (!(coyote_timer.is_stopped()) || is_on_floor())):
-		velocity.y = jump_height;
-		jump_buffer_timer.stop();
-		coyote_timer.stop();
-		coyote_time_activated = true;
+		if (can_jump == true):
+			velocity.y = jump_height;
+			jump_buffer_timer.stop();
+			coyote_timer.stop();
+			coyote_time_activated = true;
 	
 	velocity.y += gravity;
 
@@ -89,6 +92,7 @@ func animation() -> void:
 func passing_away() -> void:
 	if (dead == true):
 		can_move = false;
+		can_jump = false;
 		await(get_tree().create_timer(1.5).timeout);
 		self.visible = false;
 		
