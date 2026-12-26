@@ -203,10 +203,6 @@ animations = [{
 "speed": 4.0
 }]
 
-[sub_resource type="LabelSettings" id="LabelSettings_4l74e"]
-font_size = 6
-font_color = Color(0.99607843, 1, 0.9843137, 1)
-
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u2bev"]
 texture = ExtResource("2_pwd3i")
 10:4/0 = 0
@@ -324,7 +320,7 @@ wait_time = 1.6
 one_shot = true
 
 [node name="decoration behind player" type="TileMapLayer" parent="." unique_id=413175270]
-tile_map_data = PackedByteArray("AAANAAAAAAACAAEAAAAAAAgAAAACAAEAAAAiAAsAAAACAAEAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAEAAAAFAAcAAAABAAAAAAAFAAgAAAABAAEAAAADAAgAAAADAAEAAAADAAMAAAADAAEAAFAYAAQAAAADAAEAACAUAAMAAAADAAEAADAVAAgAAAAEAAIAAAAaAAgAAAAFAAIAAAAuAAUAAAADAAEAACA9AAIAAAACAAIAAAA2AA0AAAACAAEAAAAXAA0AAAACAAEAAAAqAAAAAAACAAIAAAA4AAgAAAAAAAEAAAA4AAcAAAAAAAAAAAA5AAcAAAABAAAAAAA5AAgAAAABAAEAAAA7AAUAAAADAAEAADA7AAgAAAADAAEAABAqAAQAAAADAAEAADA8AA4AAAADAAEAADA6AA4AAAADAAEAACADAAsAAAADAAEAAHAoAA0AAAADAAEAABAXAAIAAAADAAEAACAAAAoAAAADAAEAAAAFAA4AAAADAAEAAAAlAA8AAAADAAEAABANAAgAAAAHAAQAAAAMAAYAAAAGAAIAAAAMAAcAAAAGAAMAAAAMAAgAAAAGAAQAAAANAAYAAAAHAAIAAAANAAcAAAAHAAMAAAAOAAYAAAAIAAIAAAAOAAcAAAAIAAMAAAAOAAgAAAAIAAQAAAA=")
+tile_map_data = PackedByteArray("AAANAAAAAAACAAEAAAAAAAgAAAACAAEAAAAiAAsAAAACAAEAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAEAAAAFAAcAAAABAAAAAAAFAAgAAAABAAEAAAADAAgAAAADAAEAAAADAAMAAAADAAEAAFAYAAQAAAADAAEAACAUAAMAAAADAAEAADAVAAgAAAAEAAIAAAAaAAgAAAAFAAIAAAAuAAUAAAADAAEAACA9AAIAAAACAAIAAAA2AA0AAAACAAEAAAAXAA0AAAACAAEAAAAqAAAAAAACAAIAAAA4AAgAAAAAAAEAAAA4AAcAAAAAAAAAAAA5AAcAAAABAAAAAAA5AAgAAAABAAEAAAA7AAUAAAADAAEAADA7AAgAAAADAAEAABAqAAQAAAADAAEAADA8AA4AAAADAAEAADA6AA4AAAADAAEAACADAAsAAAADAAEAAHAoAA0AAAADAAEAABAXAAIAAAADAAEAACAAAAoAAAADAAEAAAAFAA4AAAADAAEAAAAlAA8AAAADAAEAABAMAAYAAAAIAAIAAAAMAAcAAAAIAAMAAAAMAAgAAAAIAAQAAAAKAAYAAAAGAAIAAAAKAAcAAAAGAAMAAAAKAAgAAAAGAAQAAAALAAYAAAAHAAIAAAALAAcAAAAHAAMAAAALAAgAAAAHAAQAAAAgAAYAAAAHAAIAAAAgAAcAAAAHAAMAAAAgAAgAAAAHAAQAAAAhAAYAAAAHAAIAAAAhAAcAAAAHAAMAAAAhAAgAAAAHAAQAAAAiAAYAAAAHAAIAAAAiAAcAAAAHAAMAAAAiAAgAAAAHAAQAAAAjAAYAAAAIAAIAAAAjAAcAAAAIAAMAAAAjAAgAAAAIAAQAAAAfAAYAAAAGAAIAAAAfAAcAAAAGAAMAAAAfAAgAAAAGAAQAAAA=")
 tile_set = SubResource("TileSet_yf5fn")
 
 [node name="grass" type="AnimatedSprite2D" parent="decoration behind player" unique_id=1720389745]
@@ -339,18 +335,33 @@ sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame_progress = 0.85716486
 
-[node name="Label" type="Label" parent="decoration behind player" unique_id=27037281]
-offset_left = 193.0
+[node name="Label" type="RichTextLabel" parent="decoration behind player" unique_id=940133420]
+offset_left = 160.0
 offset_top = 104.0
-offset_right = 239.0
+offset_right = 206.0
 offset_bottom = 138.0
-text = "press
-↑↓←→
+theme_override_font_sizes/normal_font_size = 7
+bbcode_enabled = true
+text = "[wave][font_size=10]←  →[/font_size][/wave]
 to move"
-label_settings = SubResource("LabelSettings_4l74e")
+scroll_active = false
+autowrap_mode = 2
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Label2" type="RichTextLabel" parent="decoration behind player" unique_id=1165038368]
+offset_left = 496.0
+offset_top = 104.0
+offset_right = 574.0
+offset_bottom = 138.0
+theme_override_font_sizes/normal_font_size = 7
+bbcode_enabled = true
+text = "[wave][font_size=12]↑[/font_size][/wave]
+to jump"
+scroll_active = false
 autowrap_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="player" parent="." unique_id=1161442682 instance=ExtResource("2_8v11x")]
 position = Vector2(88, 139)
@@ -431,13 +442,13 @@ script = ExtResource("6_1pmvt")
 
 [node name="secret" type="RichTextLabel" parent="secret easter egg" unique_id=270368138]
 modulate = Color(1, 1, 1, 0)
-offset_left = 168.0
-offset_top = 88.0
-offset_right = 216.0
+offset_left = 144.0
+offset_top = 72.0
+offset_right = 224.0
 offset_bottom = 104.0
-theme_override_font_sizes/normal_font_size = 8
+theme_override_font_sizes/normal_font_size = 11
 bbcode_enabled = true
-text = "[wave]↑↑↓↓←→←→[/wave]"
+text = "[wave]↑↑↓↓←→←→"
 fit_content = true
 scroll_active = false
 tab_size = 0
@@ -446,10 +457,10 @@ vertical_alignment = 1
 
 [node name="teto" type="RichTextLabel" parent="secret easter egg" unique_id=778359225]
 modulate = Color(1, 1, 1, 0)
-offset_left = 184.0
-offset_top = 96.0
-offset_right = 201.0
-offset_bottom = 105.0
+offset_left = 136.0
+offset_top = 88.0
+offset_right = 232.0
+offset_bottom = 104.0
 theme_override_font_sizes/normal_font_size = 4
 bbcode_enabled = true
 text = "[wave]0401"
