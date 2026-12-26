@@ -12,6 +12,7 @@ extends CharacterBody2D;
 @export var max_gravity: float;
 var can_move: bool = false;
 var can_jump: bool = false;
+var can_time_stop: bool = true;
 var coyote_time_activated: bool;
 var dead: bool = false;
 var spawned: bool = false
@@ -21,6 +22,7 @@ var spawned: bool = false
 signal death;
 
 func _ready() -> void:
+	get_tree().paused = false;
 	DeathScreen.play_spawn_animation();
 	await(get_tree().create_timer(1.0).timeout);
 	spawned = true;
@@ -32,6 +34,7 @@ func _physics_process(delta: float) -> void:
 	jumping_and_falling(delta);
 	animation();
 	passing_away();
+	time_stopping();
 	
 
 func movement(delta: float) -> void:
@@ -44,7 +47,6 @@ func movement(delta: float) -> void:
 		velocity.x = lerp(velocity.x, x_input * max_speed, velocity_weight);
 	else:
 		velocity.x = lerp(velocity.x, 0.0, velocity_weight * 1.5);
-	
 
 func jumping_and_falling(delta: float):
 	if (is_on_floor()):
@@ -88,9 +90,6 @@ func animation() -> void:
 			animations.play("spawn");
 	else:
 		animations.play("end");
-		
-		
-		
 
 func passing_away() -> void:
 	if (dead == true):
@@ -100,10 +99,13 @@ func passing_away() -> void:
 		self.visible = false;
 		
 		DeathScreen.play_death_animation();
-		
-		
 
 func _on_death() -> void:
 	if (dead == false):
 		dead = true;
-	
+
+func time_stopping() -> void:
+	if (Input.is_action_just_pressed("time_stop")):
+		if (can_time_stop == true):
+			get_tree().paused = !get_tree().paused;
+			PhysicsServer2D.set_active(true);

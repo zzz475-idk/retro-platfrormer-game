@@ -26,22 +26,17 @@ func transition(to: Vector2) -> void:
 func _on_transition_cooldown_timeout() -> void:
 	can_transition = true;
 
-
 func _on_area_2d_body_entered(body: CharacterBody2D) -> void:
 	if (body == player):
 		transition(Vector2(540, 120));
-
-
 
 func _on_area_2d_2_body_entered(body: CharacterBody2D) -> void:
 	if (body == player):
 		transition(Vector2(180, 120));
 
-
 func _on_area_2d_3_body_entered(body: CharacterBody2D) -> void:
 	if (body == player):
 		transition(Vector2(900, 120));
-
 
 func _on_area_2d_4_body_entered(body: CharacterBody2D) -> void:
 	if (body == player):

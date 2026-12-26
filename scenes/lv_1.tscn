@@ -287,7 +287,7 @@ shader_parameter/spawn_offset = Vector2(400, 0)
 shader_parameter/x_speed = -15.0
 shader_parameter/y_speed = 15.0
 shader_parameter/color_mode = 0
-shader_parameter/color = Color(0.38692406, 0.38857287, 0.38197762, 1)
+shader_parameter/color = Color(0.385752, 0.38868985, 0.38281417, 1)
 shader_parameter/palette_color_count = 8
 shader_parameter/palette_color_index_array = Vector4i(0, 1, 2, 3)
 shader_parameter/speed_stop = 0.7
@@ -312,6 +312,7 @@ position = Vector2(180, 120)
 script = ExtResource("2_leip0")
 
 [node name="transition cooldown" type="Timer" parent="Camera2D" unique_id=1353381878]
+process_mode = 3
 wait_time = 1.6
 one_shot = true
 
@@ -362,27 +363,38 @@ lifetime = 9.0
 visibility_rect = Rect2(0, 0, 956, 240)
 process_material = SubResource("ShaderMaterial_6h4se")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=1304388509]
+[node name="corridors" type="Node2D" parent="." unique_id=977875624]
+process_mode = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1825096075]
+[node name="Area2D" type="Area2D" parent="corridors" unique_id=1304388509]
+process_mode = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D" unique_id=1825096075]
+process_mode = 3
 position = Vector2(359, 128)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="Area2D2" type="Area2D" parent="." unique_id=1954125711]
+[node name="Area2D2" type="Area2D" parent="corridors" unique_id=1954125711]
+process_mode = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1593225015]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D2" unique_id=1593225015]
+process_mode = 3
 position = Vector2(361, 128)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="Area2D3" type="Area2D" parent="." unique_id=660397057]
+[node name="Area2D3" type="Area2D" parent="corridors" unique_id=660397057]
+process_mode = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D3" unique_id=743161916]
-position = Vector2(716, 128)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D3" unique_id=743161916]
+process_mode = 3
+position = Vector2(718, 128)
 shape = SubResource("RectangleShape2D_g4v7s")
 
-[node name="Area2D4" type="Area2D" parent="." unique_id=518651199]
+[node name="Area2D4" type="Area2D" parent="corridors" unique_id=518651199]
+process_mode = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D4" unique_id=628910586]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D4" unique_id=628910586]
+process_mode = 3
 position = Vector2(722, 128)
 shape = SubResource("RectangleShape2D_g4v7s")
 
@@ -426,19 +438,21 @@ position = Vector2(192, 104)
 stream = ExtResource("7_xxrxr")
 
 [node name="death box" type="Area2D" parent="." unique_id=1618077006]
+process_mode = 3
 script = ExtResource("8_4l74e")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="death box" unique_id=895686602]
+process_mode = 3
 position = Vector2(535.5, 142.5)
 shape = SubResource("RectangleShape2D_u2bev")
 
 [connection signal="timeout" from="Camera2D/transition cooldown" to="Camera2D" method="_on_transition_cooldown_timeout"]
 [connection signal="death" from="player" to="player" method="_on_death"]
-[connection signal="body_entered" from="Area2D" to="Camera2D" method="_on_area_2d_body_entered"]
-[connection signal="body_exited" from="Area2D" to="Camera2D" method="_on_area_2d_body_exited"]
-[connection signal="body_entered" from="Area2D2" to="Camera2D" method="_on_area_2d_2_body_entered"]
-[connection signal="body_exited" from="Area2D2" to="Camera2D" method="_on_area_2d_2_body_exited"]
-[connection signal="body_entered" from="Area2D3" to="Camera2D" method="_on_area_2d_3_body_entered"]
-[connection signal="body_entered" from="Area2D4" to="Camera2D" method="_on_area_2d_4_body_entered"]
+[connection signal="body_entered" from="corridors/Area2D" to="Camera2D" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="corridors/Area2D" to="Camera2D" method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="corridors/Area2D2" to="Camera2D" method="_on_area_2d_2_body_entered"]
+[connection signal="body_exited" from="corridors/Area2D2" to="Camera2D" method="_on_area_2d_2_body_exited"]
+[connection signal="body_entered" from="corridors/Area2D3" to="Camera2D" method="_on_area_2d_3_body_entered"]
+[connection signal="body_entered" from="corridors/Area2D4" to="Camera2D" method="_on_area_2d_4_body_entered"]
 [connection signal="timeout" from="secret easter egg/secret timer" to="secret easter egg" method="_on_secret_timer_timeout"]
 [connection signal="body_entered" from="death box" to="death box" method="_on_body_entered"]

@@ -21,14 +21,14 @@ func _physics_process(delta: float) -> void:
 		if (tween_created == false):
 			var tween: Tween = create_tween();
 			tween.set_trans(Tween.TRANS_EXPO);
-			tween.tween_property(secret, "modulate", Color("f0f6f0"), 2);
+			tween.tween_property(secret, "modulate", Color("fefffb"), 2);
 			await(get_tree().create_timer(2).timeout);
 			tween_created = true;
 		
 		if (tween2_created == false):
 			var tween2: Tween = create_tween();
 			tween2.set_trans(Tween.TRANS_EXPO);
-			tween2.tween_property(teto, "modulate", Color("f0f6f0"), 2);
+			tween2.tween_property(teto, "modulate", Color("fefffb"), 2);
 			await(get_tree().create_timer(2).timeout);
 			tween2_created = true;
 		

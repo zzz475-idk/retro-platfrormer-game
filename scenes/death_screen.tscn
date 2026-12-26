@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cnbd8ipvwlmpk" path="res://scripts/death_screen.gd" id="1_uyutr"]
 
 [node name="death screen" type="Node2D" unique_id=239215233]
+process_mode = 3
 script = ExtResource("1_uyutr")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=305873860]
