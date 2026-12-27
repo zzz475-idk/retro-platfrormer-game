@@ -9,7 +9,7 @@ var animation_played: bool = false;
 
 
 
-func play_death_animation() -> void:
+func play_death_animation(reload_scene: bool) -> void:
 	if (animation_played == false):
 		var tween0: Tween = create_tween();
 		tween0.set_trans(Tween.TRANS_ELASTIC);
@@ -19,7 +19,8 @@ func play_death_animation() -> void:
 		tween1.tween_property(bottom, "size", Vector2(360, 160), 1.5);
 		animation_played = true;
 		await(get_tree().create_timer(1.0).timeout);
-		get_tree().reload_current_scene();
+		if (reload_scene == true):
+			get_tree().reload_current_scene();
 		animation_played = false;
 
 func play_spawn_animation() -> void:

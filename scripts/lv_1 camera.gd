@@ -21,6 +21,8 @@ func transition(to: Vector2) -> void:
 		await(get_tree().create_timer(1.5).timeout);
 		player.process_mode = Node.PROCESS_MODE_ALWAYS;
 		get_tree().paused = false;
+		player.can_time_stop = false;
+		player.start_time_stop_cooldown();
 
 
 func _on_transition_cooldown_timeout() -> void:

@@ -103,7 +103,7 @@ func passing_away() -> void:
 		await(get_tree().create_timer(1.5).timeout);
 		self.visible = false;
 		
-		DeathScreen.play_death_animation();
+		DeathScreen.play_death_animation(true);
 
 func _on_death() -> void:
 	if (dead == false):
@@ -112,16 +112,18 @@ func _on_death() -> void:
 func time_stopping() -> void:
 	if (Input.is_action_just_pressed("time_stop")):
 		if (can_time_stop == true):
-			get_tree().paused = !get_tree().paused;
-			PhysicsServer2D.set_active(true);
-			time_stopping_timer.start();
+			if (get_tree().paused == false):
+				get_tree().paused = true;
+				PhysicsServer2D.set_active(true);
+				time_stopping_timer.start();
 
+func start_time_stop_cooldown() -> void:
+	time_stopping_cooldown.start();
 
 func _on_time_stopping_timer_timeout() -> void:
 	get_tree().paused = false;
 	can_time_stop = false;
 	time_stopping_cooldown.start();
-
 
 func _on_time_stopping_cooldown_timeout() -> void:
 	can_time_stop = true;
