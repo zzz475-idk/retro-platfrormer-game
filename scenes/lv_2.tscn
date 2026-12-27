@@ -369,14 +369,14 @@ frame_progress = 0.85716486
 
 [node name="snow" type="GPUParticles2D" parent="." unique_id=1767250265]
 amount = 384
-lifetime = 9.0
+lifetime = 9.5
 visibility_rect = Rect2(0, 0, 976, 240)
 process_material = SubResource("ShaderMaterial_yf5fn")
 
 [node name="snow2" type="GPUParticles2D" parent="." unique_id=138072022]
 show_behind_parent = true
 amount = 272
-lifetime = 9.0
+lifetime = 9.5
 visibility_rect = Rect2(0, 0, 956, 240)
 process_material = SubResource("ShaderMaterial_6h4se")
 
