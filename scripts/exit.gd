@@ -8,4 +8,4 @@ func _on_body_entered(body: CharacterBody2D) -> void:
 		player.can_move = false;
 		DeathScreen.play_death_animation(false);
 		await(get_tree().create_timer(1.0).timeout);
-		get_tree().change_scene_to_file("res://scenes/lv_2.tscn");
+		get_tree().change_scene_to_file("res://scenes/levels/lv_2.tscn");

@@ -8,6 +8,8 @@ var can_transition: bool = true;
 var touched_area: bool = false;
 var to_right: bool = true;
 
+func _ready() -> void:
+	position = Vector2(180, 120);
 
 func transition(to: Vector2) -> void:
 	if (can_transition == true):

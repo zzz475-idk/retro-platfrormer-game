@@ -1,15 +1,14 @@
 [gd_scene format=4 uid="uid://dd8k2mu7si1af"]
 
-[ext_resource type="Texture2D" uid="uid://c3l8s2ynb7ify" path="res://sprites/tileset1.png" id="1_manju"]
-[ext_resource type="Script" uid="uid://qcrju4mstmyf" path="res://scripts/lv_1 camera.gd" id="2_ikgco"]
-[ext_resource type="Texture2D" uid="uid://bsicgqdkehs7r" path="res://sprites/tileset decoration.png" id="3_bgjk4"]
-[ext_resource type="PackedScene" uid="uid://4jeo1bb6dxyq" path="res://scenes/player.tscn" id="4_86s7h"]
-[ext_resource type="Script" uid="uid://c36xkylqx8wqy" path="res://scripts/exit.gd" id="5_pyqt2"]
-[ext_resource type="Shader" uid="uid://c2d24xowju6fh" path="res://shaders/snow.gdshader" id="6_o70pw"]
-[ext_resource type="Script" uid="uid://dnwtghidjbra1" path="res://scripts/death_box.gd" id="7_o3wo1"]
+[ext_resource type="Texture2D" uid="uid://c3l8s2ynb7ify" path="res://sprites/tileset1.png" id="1_60huf"]
+[ext_resource type="Script" uid="uid://qcrju4mstmyf" path="res://scripts/lv_1 camera.gd" id="2_qvb5i"]
+[ext_resource type="Texture2D" uid="uid://bsicgqdkehs7r" path="res://sprites/tileset decoration.png" id="3_4o3hr"]
+[ext_resource type="PackedScene" uid="uid://4jeo1bb6dxyq" path="res://scenes/player.tscn" id="4_7pvf0"]
+[ext_resource type="Shader" uid="uid://c2d24xowju6fh" path="res://shaders/snow.gdshader" id="5_7wmny"]
+[ext_resource type="Script" uid="uid://dnwtghidjbra1" path="res://scripts/death_box.gd" id="6_qmfvc"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8v11x"]
-texture = ExtResource("1_manju")
+texture = ExtResource("1_60huf")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:0/0 = 0
@@ -110,7 +109,7 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_8v11x")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_leip0"]
-texture = ExtResource("3_bgjk4")
+texture = ExtResource("3_4o3hr")
 0:0/0 = 0
 1:0/0 = 0
 0:1/0 = 0
@@ -171,15 +170,15 @@ texture = ExtResource("3_bgjk4")
 sources/0 = SubResource("TileSetAtlasSource_leip0")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xxrxr"]
-atlas = ExtResource("3_bgjk4")
+atlas = ExtResource("3_4o3hr")
 region = Rect2(128, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4l74e"]
-atlas = ExtResource("3_bgjk4")
+atlas = ExtResource("3_4o3hr")
 region = Rect2(144, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_u2bev"]
-atlas = ExtResource("3_bgjk4")
+atlas = ExtResource("3_4o3hr")
 region = Rect2(160, 32, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
@@ -202,11 +201,25 @@ animations = [{
 "speed": 4.0
 }]
 
+[sub_resource type="GDScript" id="GDScript_yej25"]
+script/source = "extends Area2D;
+
+
+@onready var player: CharacterBody2D = $\"../player\";
+
+func _on_body_entered(body: CharacterBody2D) -> void:
+	if (body == player):
+		player.can_move = false;
+		DeathScreen.play_death_animation(false);
+		await(get_tree().create_timer(1.0).timeout);
+		get_tree().change_scene_to_file(\"res://scenes/levels/lv_3.tscn\");
+"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4l74e"]
 size = Vector2(15, 19)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u2bev"]
-texture = ExtResource("3_bgjk4")
+texture = ExtResource("3_4o3hr")
 10:4/0 = 0
 9:4/0 = 0
 8:4/0 = 0
@@ -267,7 +280,7 @@ texture = ExtResource("3_bgjk4")
 sources/0 = SubResource("TileSetAtlasSource_u2bev")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yf5fn"]
-shader = ExtResource("6_o70pw")
+shader = ExtResource("5_7wmny")
 shader_parameter/spawn_box = Vector2(750, 10)
 shader_parameter/spawn_offset = Vector2(400, 0)
 shader_parameter/x_speed = -20.0
@@ -283,7 +296,7 @@ shader_parameter/x_sway_amount = 40.0
 shader_parameter/rotate_with_sway_amount = 0.2
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6h4se"]
-shader = ExtResource("6_o70pw")
+shader = ExtResource("5_7wmny")
 shader_parameter/spawn_box = Vector2(750, 10)
 shader_parameter/spawn_offset = Vector2(400, 0)
 shader_parameter/x_speed = -15.0
@@ -292,7 +305,7 @@ shader_parameter/color_mode = 0
 shader_parameter/color = Color(0.385752, 0.38868985, 0.38281417, 1)
 shader_parameter/palette_color_count = 8
 shader_parameter/palette_color_index_array = Vector4i(0, 1, 2, 3)
-shader_parameter/speed_stop = 0.7
+shader_parameter/speed_stop = 0.7999999821184
 shader_parameter/fade_start = 0.9
 shader_parameter/x_sway_speed = 2.0
 shader_parameter/x_sway_amount = 40.0
@@ -317,7 +330,7 @@ tile_set = SubResource("TileSet_g4v7s")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1989342568]
 process_mode = 3
 position = Vector2(180, 120)
-script = ExtResource("2_ikgco")
+script = ExtResource("2_qvb5i")
 
 [node name="transition cooldown" type="Timer" parent="Camera2D" unique_id=1353381878]
 process_mode = 3
@@ -340,7 +353,7 @@ sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame_progress = 0.85716486
 
-[node name="player" parent="." unique_id=1161442682 instance=ExtResource("4_86s7h")]
+[node name="player" parent="." unique_id=1161442682 instance=ExtResource("4_7pvf0")]
 position = Vector2(88, 139)
 max_speed = 160.0
 friction = 10.0
@@ -350,11 +363,11 @@ max_gravity = 10.0
 
 [node name="exit" type="Area2D" parent="." unique_id=1597129843]
 process_mode = 3
-script = ExtResource("5_pyqt2")
+script = SubResource("GDScript_yej25")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="exit" unique_id=1711921679]
 process_mode = 3
-position = Vector2(87, 184)
+position = Vector2(887, 183)
 shape = SubResource("RectangleShape2D_4l74e")
 
 [node name="decoration before player" type="TileMapLayer" parent="." unique_id=1940018173]
@@ -413,7 +426,7 @@ shape = SubResource("RectangleShape2D_bgjk4")
 
 [node name="death box" type="Area2D" parent="." unique_id=1618077006]
 process_mode = 3
-script = ExtResource("7_o3wo1")
+script = ExtResource("6_qmfvc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="death box" unique_id=895686602]
 process_mode = 3
