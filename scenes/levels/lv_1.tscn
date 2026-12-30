@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://bsicgqdkehs7r" path="res://sprites/tileset decoration.png" id="2_pwd3i"]
 [ext_resource type="Shader" uid="uid://c2d24xowju6fh" path="res://shaders/snow.gdshader" id="5_6h4se"]
 [ext_resource type="Script" uid="uid://dic117aa73pfa" path="res://scripts/secret_easter_egg lv1.gd" id="6_1pmvt"]
-[ext_resource type="Script" uid="uid://c36xkylqx8wqy" path="res://scripts/exit.gd" id="6_u2bev"]
 [ext_resource type="AudioStream" uid="uid://41resab874pf" path="res://sounds/teetoo.mp3" id="7_xxrxr"]
 [ext_resource type="Script" uid="uid://dnwtghidjbra1" path="res://scripts/death_box.gd" id="8_4l74e"]
 
@@ -204,6 +203,20 @@ animations = [{
 "speed": 4.0
 }]
 
+[sub_resource type="GDScript" id="GDScript_kabc6"]
+script/source = "extends Area2D;
+
+
+@onready var player: CharacterBody2D = $\"../player\";
+
+func _on_body_entered(body: CharacterBody2D) -> void:
+	if (body == player):
+		player.can_move = false;
+		DeathScreen.play_death_animation(false);
+		await(get_tree().create_timer(1.0).timeout);
+		get_tree().change_scene_to_file(\"res://scenes/levels/lv_2.tscn\");
+"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4l74e"]
 size = Vector2(15, 19)
 
@@ -340,7 +353,7 @@ frame_progress = 0.85716486
 process_mode = 1
 offset_left = 160.0
 offset_top = 104.0
-offset_right = 206.0
+offset_right = 207.0
 offset_bottom = 138.0
 theme_override_font_sizes/normal_font_size = 7
 bbcode_enabled = true
@@ -355,7 +368,7 @@ vertical_alignment = 1
 process_mode = 1
 offset_left = 496.0
 offset_top = 104.0
-offset_right = 574.0
+offset_right = 575.0
 offset_bottom = 138.0
 theme_override_font_sizes/normal_font_size = 7
 bbcode_enabled = true
@@ -368,15 +381,10 @@ vertical_alignment = 1
 
 [node name="player" parent="." unique_id=1161442682 instance=ExtResource("2_8v11x")]
 position = Vector2(88, 139)
-max_speed = 160.0
-friction = 10.0
-jump_height = -230.0
-gravity = 2.0
-max_gravity = 10.0
 
 [node name="exit" type="Area2D" parent="." unique_id=1597129843]
 process_mode = 3
-script = ExtResource("6_u2bev")
+script = SubResource("GDScript_kabc6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="exit" unique_id=1711921679]
 process_mode = 3
@@ -384,7 +392,7 @@ position = Vector2(919.5, 134.5)
 shape = SubResource("RectangleShape2D_4l74e")
 
 [node name="decoration before player" type="TileMapLayer" parent="." unique_id=1940018173]
-tile_map_data = PackedByteArray("AAAKAAgAAAADAAIAAAA3AAUAAAAAAAIAAAA3AAYAAAAAAAMAAAAgAAgAAAAEAAEAAAAhAAgAAAAFAAEAAAAiAAgAAAAGAAEAAAA=")
+tile_map_data = PackedByteArray("AAAKAAgAAAADAAIAAAA3AAUAAAAAAAIAAAA3AAYAAAAAAAMAAAAgAAgAAAAEAAEAAAAhAAgAAAAFAAEAAAAiAAgAAAAGAAEAAAArAAwAAAAFAAIAAAA8AA4AAAAAAAIAAAA8AA8AAAAAAAMAAAABAAoAAAAEAAIAAAA=")
 tile_set = SubResource("TileSet_4l74e")
 
 [node name="grass" type="AnimatedSprite2D" parent="decoration before player" unique_id=283311260]

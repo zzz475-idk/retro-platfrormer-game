@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://da1qs5tun2owv"]
+
+[ext_resource type="Texture2D" uid="uid://bsicgqdkehs7r" path="res://sprites/tileset decoration.png" id="1_7e8al"]
+[ext_resource type="Script" uid="uid://bau77r5txuj4n" path="res://scripts/jump_pad.gd" id="2_kabc6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kabc6"]
+atlas = ExtResource("1_7e8al")
+region = Rect2(144, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ityjr"]
+atlas = ExtResource("1_7e8al")
+region = Rect2(144, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_25k7v"]
+atlas = ExtResource("1_7e8al")
+region = Rect2(160, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_868bh"]
+atlas = ExtResource("1_7e8al")
+region = Rect2(144, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xoa70"]
+atlas = ExtResource("1_7e8al")
+region = Rect2(160, 64, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_25k7v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kabc6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ityjr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_25k7v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_868bh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xoa70")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kabc6")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 16.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kabc6"]
+size = Vector2(17, 3)
+
+[node name="jump pad" type="AnimatedSprite2D" unique_id=1114987389]
+sprite_frames = SubResource("SpriteFrames_25k7v")
+frame = 5
+frame_progress = 1.0
+script = ExtResource("2_kabc6")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=546613451]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=637622880]
+position = Vector2(0.5, 6.5)
+shape = SubResource("RectangleShape2D_kabc6")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

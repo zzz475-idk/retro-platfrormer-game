@@ -242,9 +242,13 @@ animations = [{
 [node name="player" type="CharacterBody2D" unique_id=1161442682]
 process_mode = 3
 script = ExtResource("1_3vyb7")
-max_speed = 100.0
+max_speed = 160.0
 accelaration = 10.0
-friction = 20.0
+friction = 10.0
+jump_height = -230.0
+jump_pad_height = -280.0
+gravity = 2.0
+max_gravity = 10.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=351608604]
 position = Vector2(0, -1.5)
