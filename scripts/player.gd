@@ -11,6 +11,7 @@ extends CharacterBody2D;
 @export var friction: float;
 @export var jump_height: float;
 @export var jump_pad_height: float;
+@export var enemy_bounce_height: float;
 @export var gravity: float;
 @export var max_gravity: float;
 var can_move: bool = false;

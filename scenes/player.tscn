@@ -250,6 +250,7 @@ accelaration = 10.0
 friction = 10.0
 jump_height = -230.0
 jump_pad_height = -280.0
+enemy_bounce_height = -180.0
 gravity = 2.0
 max_gravity = 10.0
 

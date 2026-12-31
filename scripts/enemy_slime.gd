@@ -53,11 +53,13 @@ func animation() -> void:
 
 func _on_area_2d_body_entered(body: CharacterBody2D) -> void:
 	if (body.name == "player"):
-		death.emit();
+		if (dead == false):
+			death.emit();
+			if (body.get("enemy_bounce_height")):
+					body.velocity.y = body.enemy_bounce_height;
 
 func _on_death() -> void:
 	dead = true;
-
 
 func _on_animations_animation_finished() -> void:
 	queue_free()
