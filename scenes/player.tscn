@@ -239,6 +239,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qhqgy"]
 size = Vector2(8, 11)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2gdjj"]
+size = Vector2(8, 11)
+
 [node name="player" type="CharacterBody2D" unique_id=1161442682]
 process_mode = 3
 script = ExtResource("1_3vyb7")
@@ -259,6 +262,13 @@ offset = Vector2(0, -8)
 position = Vector2(0, -1.5)
 shape = SubResource("RectangleShape2D_qhqgy")
 
+[node name="hitbox" type="Area2D" parent="." unique_id=615122378]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1537196712]
+position = Vector2(0, -1.5)
+scale = Vector2(1.05, 1.05)
+shape = SubResource("RectangleShape2D_2gdjj")
+
 [node name="coyote timer" type="Timer" parent="." unique_id=2113451917]
 wait_time = 0.14
 one_shot = true
@@ -275,5 +285,7 @@ one_shot = true
 wait_time = 5.0
 one_shot = true
 
+[connection signal="death" from="." to="." method="_on_death"]
+[connection signal="body_entered" from="hitbox" to="." method="_on_hitbox_body_entered"]
 [connection signal="timeout" from="time stopping timer" to="." method="_on_time_stopping_timer_timeout"]
 [connection signal="timeout" from="time stopping cooldown" to="." method="_on_time_stopping_cooldown_timeout"]

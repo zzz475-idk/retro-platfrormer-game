@@ -49,6 +49,10 @@ folder_colors={
 "res://sprites/": "orange"
 }
 
+[global_group]
+
+enemy="BAD BOOOOOOOOYS"
+
 [gui]
 
 theme/custom_font="uid://baiykcoueaosp"

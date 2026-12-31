@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://deiv1a52got1s"]
+
+[ext_resource type="Texture2D" uid="uid://d085b7xebuekq" path="res://sprites/enemys/enemy  slime/move/enemy slime1.png" id="1_3oyyb"]
+[ext_resource type="Script" uid="uid://dptbyh3r36mq4" path="res://scripts/enemy_slime.gd" id="1_34xtv"]
+[ext_resource type="Texture2D" uid="uid://bt8ue7kdryy15" path="res://sprites/enemys/enemy  slime/move/enemy slime2.png" id="2_34xtv"]
+[ext_resource type="Texture2D" uid="uid://8h5ngcppllyd" path="res://sprites/enemys/enemy  slime/die/enemy die1.png" id="2_lcfjs"]
+[ext_resource type="Texture2D" uid="uid://c8s1qu08hn3a5" path="res://sprites/enemys/enemy  slime/die/enemy die2.png" id="3_eavj7"]
+[ext_resource type="Texture2D" uid="uid://dykeiqd1fesg0" path="res://sprites/enemys/enemy  slime/move/enemy slime3.png" id="3_kpqcg"]
+[ext_resource type="Texture2D" uid="uid://n5wnunnjgj7e" path="res://sprites/enemys/enemy  slime/die/enemy die3.png" id="4_kptd6"]
+[ext_resource type="Texture2D" uid="uid://4nbbg6be048h" path="res://sprites/enemys/enemy  slime/move/enemy slime4.png" id="4_yqnn2"]
+[ext_resource type="Texture2D" uid="uid://18uvkdeaf25c" path="res://sprites/enemys/enemy  slime/die/enemy die4.png" id="5_waeqh"]
+[ext_resource type="Texture2D" uid="uid://ca8bcyn0afi47" path="res://sprites/enemys/enemy  slime/die/enemy die5.png" id="6_nwjec"]
+[ext_resource type="Texture2D" uid="uid://scu5mv144ddi" path="res://sprites/enemys/enemy  slime/die/enemy die6.png" id="7_utfwu"]
+[ext_resource type="Texture2D" uid="uid://bc803ihndoyik" path="res://sprites/enemys/enemy  slime/die/enemy die7.png" id="8_uckg7"]
+[ext_resource type="Texture2D" uid="uid://c44mp274r8rc6" path="res://sprites/enemys/enemy  slime/die/enemy die8.png" id="9_enttj"]
+[ext_resource type="Texture2D" uid="uid://btmuoi1o5jnh4" path="res://sprites/enemys/enemy  slime/die/enemy die9.png" id="10_nnpyx"]
+[ext_resource type="Texture2D" uid="uid://d1brkk6khyeux" path="res://sprites/enemys/enemy  slime/die/enemy die10.png" id="11_kbm32"]
+[ext_resource type="Texture2D" uid="uid://bpumw7hk4doy2" path="res://sprites/enemys/enemy  slime/die/enemy die11.png" id="12_urmug"]
+[ext_resource type="Texture2D" uid="uid://dirx3hh5ibq1e" path="res://sprites/enemys/enemy  slime/die/enemy die12.png" id="13_287h1"]
+[ext_resource type="Texture2D" uid="uid://lbbkiss8r4qr" path="res://sprites/enemys/enemy  slime/die/enemy die13.png" id="14_j2x6r"]
+[ext_resource type="Texture2D" uid="uid://dalexxy22on2" path="res://sprites/enemys/enemy  slime/die/enemy die14.png" id="15_58s4n"]
+[ext_resource type="Texture2D" uid="uid://dhbijxuebpibw" path="res://sprites/enemys/enemy  slime/die/enemy die15.png" id="16_omrrw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5y3ek"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_lcfjs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_eavj7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_kptd6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_waeqh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_nwjec")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_utfwu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_uckg7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_enttj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_nnpyx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_kbm32")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_urmug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_287h1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_j2x6r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_58s4n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_omrrw")
+}],
+"loop": 0,
+"name": &"dying",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3oyyb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_34xtv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_kpqcg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_yqnn2")
+}],
+"loop": 1,
+"name": &"moveing",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l41ed"]
+size = Vector2(8, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_34xtv"]
+size = Vector2(8, 3)
+
+[node name="enemy slime" type="CharacterBody2D" unique_id=345853750 groups=["enemy"]]
+script = ExtResource("1_34xtv")
+speed = 1360.0
+gravity = 0.1
+max_gravity = 0.5
+
+[node name="animations" type="AnimatedSprite2D" parent="." unique_id=222473016]
+position = Vector2(0, -8)
+sprite_frames = SubResource("SpriteFrames_5y3ek")
+animation = &"dying"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1279845957]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_l41ed")
+
+[node name="raycast right" type="RayCast2D" parent="." unique_id=1420502774]
+position = Vector2(3, 0)
+target_position = Vector2(0, 3)
+
+[node name="raycast left" type="RayCast2D" parent="." unique_id=1263613334]
+position = Vector2(-3, 0)
+target_position = Vector2(0, 3)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=82231771]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=672042705]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_34xtv")
+
+[connection signal="death" from="." to="." method="_on_death"]
+[connection signal="animation_finished" from="animations" to="." method="_on_animations_animation_finished"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

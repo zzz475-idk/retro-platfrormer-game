@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://c36xkylqx8wqy" path="res://scripts/exit.gd" id="5_1nfh6"]
 [ext_resource type="Shader" uid="uid://c2d24xowju6fh" path="res://shaders/snow.gdshader" id="6_w1pwd"]
 [ext_resource type="Script" uid="uid://dnwtghidjbra1" path="res://scripts/death_box.gd" id="7_jqx3d"]
+[ext_resource type="PackedScene" uid="uid://deiv1a52got1s" path="res://scenes/enemys/enemy_slime.tscn" id="8_6nsgw"]
 [ext_resource type="PackedScene" uid="uid://da1qs5tun2owv" path="res://scenes/jump_pad.tscn" id="8_d55f4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8v11x"]
@@ -344,7 +345,7 @@ shader_parameter/rotate_with_sway_amount = 0.2
 size = Vector2(304, 3)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vqy7y"]
-size = Vector2(304, 3)
+size = Vector2(304, 4)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u2bev"]
 size = Vector2(360, 3)
@@ -435,13 +436,16 @@ process_mode = 3
 [node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D" unique_id=370714254]
 position = Vector2(184, 1.5)
 shape = SubResource("RectangleShape2D_6hyui")
+one_way_collision_margin = 64.0
 
 [node name="Area2D2" type="Area2D" parent="corridors" unique_id=1954125711]
 process_mode = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D2" unique_id=54385332]
-position = Vector2(184, -2.5)
+position = Vector2(184, -3)
 shape = SubResource("RectangleShape2D_vqy7y")
+one_way_collision_margin = 128.0
+one_way_collision_direction = Vector2(0, -1)
 
 [node name="death box" type="Area2D" parent="." unique_id=1618077006]
 process_mode = 3
@@ -481,6 +485,10 @@ position = Vector2(24, 72)
 
 [node name="jump pad8" parent="jump pads" unique_id=20473585 instance=ExtResource("8_d55f4")]
 position = Vector2(56, 24)
+
+[node name="enemy slime" parent="." unique_id=345853750 instance=ExtResource("8_6nsgw")]
+position = Vector2(224, 32)
+max_gravity = 4.0
 
 [connection signal="timeout" from="Camera2D/transition cooldown" to="Camera2D" method="_on_transition_cooldown_timeout"]
 [connection signal="death" from="player" to="player" method="_on_death"]

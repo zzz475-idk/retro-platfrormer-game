@@ -37,8 +37,6 @@ func _physics_process(delta: float) -> void:
 	jumping_and_falling(delta);
 	animation();
 	passing_away();
-	time_stopping();
-	
 
 func movement(delta: float) -> void:
 	move_and_slide();
@@ -110,14 +108,6 @@ func _on_death() -> void:
 	if (dead == false):
 		dead = true;
 
-func time_stopping() -> void:
-	if (Input.is_action_just_pressed("time_stop")):
-		if (can_time_stop == true):
-			if (get_tree().paused == false):
-				get_tree().paused = true;
-				PhysicsServer2D.set_active(true);
-				time_stopping_timer.start();
-
 func start_time_stop_cooldown() -> void:
 	time_stopping_cooldown.start();
 
@@ -128,3 +118,9 @@ func _on_time_stopping_timer_timeout() -> void:
 
 func _on_time_stopping_cooldown_timeout() -> void:
 	can_time_stop = true;
+
+
+func _on_hitbox_body_entered(body: CharacterBody2D) -> void:
+	if (body.is_in_group("enemy")):
+		if (body.dead == false):
+			death.emit()
