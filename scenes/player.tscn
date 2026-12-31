@@ -52,9 +52,6 @@
 [ext_resource type="Texture2D" uid="uid://hvo0n5ku8i1g" path="res://sprites/player/spawn/player spawn13.png" id="35_4gjji"]
 [ext_resource type="Texture2D" uid="uid://bbdwmyl5tctxx" path="res://sprites/player/spawn/player spawn14.png" id="36_u2ulf"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhqgy"]
-size = Vector2(8, 11)
-
 [sub_resource type="SpriteFrames" id="SpriteFrames_g2els"]
 animations = [{
 "frames": [{
@@ -239,6 +236,9 @@ animations = [{
 "speed": 13.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhqgy"]
+size = Vector2(8, 11)
+
 [node name="player" type="CharacterBody2D" unique_id=1161442682]
 process_mode = 3
 script = ExtResource("1_3vyb7")
@@ -250,14 +250,14 @@ jump_pad_height = -280.0
 gravity = 2.0
 max_gravity = 10.0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=351608604]
-position = Vector2(0, -1.5)
-shape = SubResource("RectangleShape2D_qhqgy")
-
 [node name="animations" type="AnimatedSprite2D" parent="." unique_id=302260821]
 sprite_frames = SubResource("SpriteFrames_g2els")
 animation = &"celeste down"
 offset = Vector2(0, -8)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=351608604]
+position = Vector2(0, -1.5)
+shape = SubResource("RectangleShape2D_qhqgy")
 
 [node name="coyote timer" type="Timer" parent="." unique_id=2113451917]
 wait_time = 0.14

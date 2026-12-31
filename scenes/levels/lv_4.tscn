@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://qcrju4mstmyf" path="res://scripts/lv_1 camera.gd" id="2_oxpld"]
 [ext_resource type="Texture2D" uid="uid://bsicgqdkehs7r" path="res://sprites/tileset decoration.png" id="3_vcr1p"]
 [ext_resource type="PackedScene" uid="uid://4jeo1bb6dxyq" path="res://scenes/player.tscn" id="4_qx7q8"]
-[ext_resource type="Script" uid="uid://c36xkylqx8wqy" path="res://scripts/exit.gd" id="5_56g0s"]
 [ext_resource type="Shader" uid="uid://c2d24xowju6fh" path="res://shaders/snow.gdshader" id="6_dkouw"]
 [ext_resource type="Script" uid="uid://dnwtghidjbra1" path="res://scripts/death_box.gd" id="7_qicli"]
 [ext_resource type="PackedScene" uid="uid://da1qs5tun2owv" path="res://scenes/jump_pad.tscn" id="8_oxpld"]
@@ -203,6 +202,20 @@ animations = [{
 "speed": 4.0
 }]
 
+[sub_resource type="GDScript" id="GDScript_mglh3"]
+script/source = "extends Area2D;
+
+
+@onready var player: CharacterBody2D = $\"../player\";
+
+func _on_body_entered(body: CharacterBody2D) -> void:
+	if (body == player):
+		player.can_move = false;
+		DeathScreen.play_death_animation(false);
+		await(get_tree().create_timer(1.0).timeout);
+		get_tree().change_scene_to_file(\"res://scenes/levels/lv_5.tscn\");
+"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4l74e"]
 size = Vector2(15, 19)
 
@@ -267,7 +280,7 @@ texture = ExtResource("3_vcr1p")
 [sub_resource type="TileSet" id="TileSet_4l74e"]
 sources/0 = SubResource("TileSetAtlasSource_u2bev")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_yf5fn"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2pq4r"]
 shader = ExtResource("6_dkouw")
 shader_parameter/spawn_box = Vector2(750, 10)
 shader_parameter/spawn_offset = Vector2(400, 0)
@@ -283,7 +296,7 @@ shader_parameter/x_sway_speed = 2.0
 shader_parameter/x_sway_amount = 40.0
 shader_parameter/rotate_with_sway_amount = 0.2
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6h4se"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oxpld"]
 shader = ExtResource("6_dkouw")
 shader_parameter/spawn_box = Vector2(750, 10)
 shader_parameter/spawn_offset = Vector2(400, 0)
@@ -293,25 +306,25 @@ shader_parameter/color_mode = 0
 shader_parameter/color = Color(0.385752, 0.38868985, 0.38281417, 1)
 shader_parameter/palette_color_count = 8
 shader_parameter/palette_color_index_array = Vector4i(0, 1, 2, 3)
-shader_parameter/speed_stop = 0.7999999821184
+shader_parameter/speed_stop = 0.7
 shader_parameter/fade_start = 0.9
 shader_parameter/x_sway_speed = 2.0
 shader_parameter/x_sway_amount = 40.0
 shader_parameter/rotate_with_sway_amount = 0.2
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6hyui"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ytcpm"]
 size = Vector2(1, 96)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vqy7y"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6nsgw"]
 size = Vector2(1, 96)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xni0w"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exu2k"]
 size = Vector2(1, 48)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_monki"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wkw66"]
 size = Vector2(1, 48)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_u2bev"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mglh3"]
 size = Vector2(80, 3)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ikgco"]
@@ -372,11 +385,11 @@ position = Vector2(56, 152)
 
 [node name="exit" type="Area2D" parent="." unique_id=1597129843]
 process_mode = 3
-script = ExtResource("5_56g0s")
+script = SubResource("GDScript_mglh3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="exit" unique_id=1711921679]
 process_mode = 3
-position = Vector2(87, 184)
+position = Vector2(1000, 184)
 shape = SubResource("RectangleShape2D_4l74e")
 
 [node name="decoration before player" type="TileMapLayer" parent="." unique_id=1940018173]
@@ -395,18 +408,18 @@ sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame_progress = 0.85716486
 
-[node name="snow" type="GPUParticles2D" parent="." unique_id=1767250265]
+[node name="snow" type="GPUParticles2D" parent="." unique_id=1584473994]
 amount = 384
-lifetime = 9.5
+lifetime = 9.0
 visibility_rect = Rect2(0, 0, 976, 240)
-process_material = SubResource("ShaderMaterial_yf5fn")
+process_material = SubResource("ShaderMaterial_2pq4r")
 
-[node name="snow2" type="GPUParticles2D" parent="." unique_id=138072022]
+[node name="snow2" type="GPUParticles2D" parent="." unique_id=2129729423]
 show_behind_parent = true
 amount = 272
-lifetime = 10.5
+lifetime = 9.0
 visibility_rect = Rect2(0, 0, 956, 240)
-process_material = SubResource("ShaderMaterial_6h4se")
+process_material = SubResource("ShaderMaterial_oxpld")
 
 [node name="corridors" type="Node2D" parent="." unique_id=977875624]
 process_mode = 3
@@ -416,28 +429,28 @@ process_mode = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D" unique_id=370714254]
 position = Vector2(359, 112)
-shape = SubResource("RectangleShape2D_6hyui")
+shape = SubResource("RectangleShape2D_ytcpm")
 
 [node name="Area2D2" type="Area2D" parent="corridors" unique_id=1954125711]
 process_mode = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D2" unique_id=54385332]
 position = Vector2(361, 112)
-shape = SubResource("RectangleShape2D_vqy7y")
+shape = SubResource("RectangleShape2D_6nsgw")
 
 [node name="Area2D3" type="Area2D" parent="corridors" unique_id=660397057]
 process_mode = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D3" unique_id=1893668581]
 position = Vector2(719, 104)
-shape = SubResource("RectangleShape2D_xni0w")
+shape = SubResource("RectangleShape2D_exu2k")
 
 [node name="Area2D4" type="Area2D" parent="corridors" unique_id=518651199]
 process_mode = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D4" unique_id=774104922]
 position = Vector2(722, 104)
-shape = SubResource("RectangleShape2D_monki")
+shape = SubResource("RectangleShape2D_wkw66")
 
 [node name="death box" type="Area2D" parent="." unique_id=1618077006]
 process_mode = 3
@@ -446,7 +459,7 @@ script = ExtResource("7_qicli")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="death box" unique_id=895686602]
 process_mode = 3
 position = Vector2(552, 240)
-shape = SubResource("RectangleShape2D_u2bev")
+shape = SubResource("RectangleShape2D_mglh3")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="death box" unique_id=565382955]
 position = Vector2(1.5, 175)

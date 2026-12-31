@@ -1,0 +1,492 @@
+[gd_scene format=4 uid="uid://ccubkdwasl4j2"]
+
+[ext_resource type="Texture2D" uid="uid://c3l8s2ynb7ify" path="res://sprites/tileset1.png" id="1_6nsgw"]
+[ext_resource type="Texture2D" uid="uid://bsicgqdkehs7r" path="res://sprites/tileset decoration.png" id="3_wkw66"]
+[ext_resource type="PackedScene" uid="uid://4jeo1bb6dxyq" path="res://scenes/player.tscn" id="4_exu2k"]
+[ext_resource type="Script" uid="uid://c36xkylqx8wqy" path="res://scripts/exit.gd" id="5_1nfh6"]
+[ext_resource type="Shader" uid="uid://c2d24xowju6fh" path="res://shaders/snow.gdshader" id="6_w1pwd"]
+[ext_resource type="Script" uid="uid://dnwtghidjbra1" path="res://scripts/death_box.gd" id="7_jqx3d"]
+[ext_resource type="PackedScene" uid="uid://da1qs5tun2owv" path="res://scenes/jump_pad.tscn" id="8_d55f4"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8v11x"]
+texture = ExtResource("1_6nsgw")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:0/0 = 0
+6:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:0/0 = 0
+7:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:0/0 = 0
+8:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:0/0 = 0
+9:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:1/0 = 0
+4:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:1/0 = 0
+5:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:1/0 = 0
+6:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:1/0 = 0
+7:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:1/0 = 0
+8:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:1/0 = 0
+9:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:2/0 = 0
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:2/0 = 0
+4:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:2/0 = 0
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:2/0 = 0
+7:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:2/0 = 0
+8:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:2/0 = 0
+9:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:2/0 = 0
+10:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:3/0 = 0
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:3/0 = 0
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:3/0 = 0
+4:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:3/0 = 0
+5:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:3/0 = 0
+6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:3/0 = 0
+7:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:3/0 = 0
+8:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+9:3/0 = 0
+9:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+10:3/0 = 0
+10:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+4:4/0 = 0
+4:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+5:4/0 = 0
+5:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+6:4/0 = 0
+6:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+7:4/0 = 0
+7:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+8:4/0 = 0
+8:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+
+[sub_resource type="TileSet" id="TileSet_g4v7s"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_8v11x")
+
+[sub_resource type="GDScript" id="GDScript_6nsgw"]
+script/source = "extends Camera2D;
+
+@onready var player: CharacterBody2D = $\"../player\";
+@onready var area_2d: Area2D = $\"../Area2D\";
+@onready var transition_cooldown: Timer = $\"transition cooldown\";
+var tween_created: bool = false;
+var can_transition: bool = true;
+var touched_area: bool = false;
+var to_right: bool = true;
+
+func _ready() -> void:
+	position = Vector2(180, 120);
+
+func transition(to: Vector2) -> void:
+	if (can_transition == true):
+		var tween: Tween = create_tween();
+		tween.set_trans(Tween.TRANS_SPRING);
+		tween.tween_property(self, \"position\", Vector2(to.x, to.y), 1);
+		can_transition = false;
+		transition_cooldown.start();
+		player.process_mode = Node.PROCESS_MODE_PAUSABLE;
+		get_tree().paused = true;
+		await(get_tree().create_timer(1.5).timeout);
+		player.process_mode = Node.PROCESS_MODE_ALWAYS;
+		get_tree().paused = false;
+		player.can_time_stop = false;
+		player.start_time_stop_cooldown();
+
+
+func _on_transition_cooldown_timeout() -> void:
+	can_transition = true;
+
+func _on_area_2d_body_entered(body: CharacterBody2D) -> void:
+	if (body == player):
+		transition(Vector2(180, -120));
+
+func _on_area_2d_2_body_entered(body: CharacterBody2D) -> void:
+	if (body == player):
+		transition(Vector2(180, 120));
+"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_leip0"]
+texture = ExtResource("3_wkw66")
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:1/0 = 0
+9:1/0 = 0
+10:1/0 = 0
+3:1/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+0:2/0 = 0
+0:3/0 = 0
+4:2/0 = 0
+3:2/0 = 0
+10:4/0 = 0
+10:3/0 = 0
+10:2/0 = 0
+9:2/0 = 0
+8:2/0 = 0
+8:3/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+9:3/0 = 0
+7:3/0 = 0
+6:3/0 = 0
+6:4/0 = 0
+5:4/0 = 0
+4:4/0 = 0
+3:4/0 = 0
+2:4/0 = 0
+1:4/0 = 0
+0:4/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+3:0/0 = 0
+2:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+7:4/0 = 0
+7:2/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_yf5fn"]
+sources/0 = SubResource("TileSetAtlasSource_leip0")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxrxr"]
+atlas = ExtResource("3_wkw66")
+region = Rect2(128, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4l74e"]
+atlas = ExtResource("3_wkw66")
+region = Rect2(144, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u2bev"]
+atlas = ExtResource("3_wkw66")
+region = Rect2(160, 32, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_xxrxr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4l74e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u2bev")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4l74e")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4l74e"]
+size = Vector2(15, 19)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u2bev"]
+texture = ExtResource("3_wkw66")
+10:4/0 = 0
+9:4/0 = 0
+8:4/0 = 0
+7:4/0 = 0
+6:4/0 = 0
+5:4/0 = 0
+4:4/0 = 0
+3:4/0 = 0
+2:4/0 = 0
+1:4/0 = 0
+0:4/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+8:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+10:3/0 = 0
+9:3/0 = 0
+8:3/0 = 0
+7:3/0 = 0
+6:3/0 = 0
+5:3/0 = 0
+4:3/0 = 0
+3:3/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+0:2/0 = 0
+0:1/0 = 0
+0:0/0 = 0
+1:0/0 = 0
+2:1/0 = 0
+1:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+7:0/0 = 0
+6:0/0 = 0
+5:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+10:0/0 = 0
+10:1/0 = 0
+9:1/0 = 0
+8:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_4l74e"]
+sources/0 = SubResource("TileSetAtlasSource_u2bev")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yf5fn"]
+shader = ExtResource("6_w1pwd")
+shader_parameter/spawn_box = Vector2(750, 10)
+shader_parameter/spawn_offset = Vector2(400, -240)
+shader_parameter/x_speed = -20.0
+shader_parameter/y_speed = 20.0
+shader_parameter/color_mode = 0
+shader_parameter/color = Color(0.73241913, 0.735357, 0.7236056, 1)
+shader_parameter/palette_color_count = 8
+shader_parameter/palette_color_index_array = Vector4i(0, 1, 2, 3)
+shader_parameter/speed_stop = 0.7
+shader_parameter/fade_start = 0.9
+shader_parameter/x_sway_speed = 2.0
+shader_parameter/x_sway_amount = 40.0
+shader_parameter/rotate_with_sway_amount = 0.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6h4se"]
+shader = ExtResource("6_w1pwd")
+shader_parameter/spawn_box = Vector2(750, 10)
+shader_parameter/spawn_offset = Vector2(400, -240)
+shader_parameter/x_speed = -15.0
+shader_parameter/y_speed = 15.0
+shader_parameter/color_mode = 0
+shader_parameter/color = Color(0.385752, 0.38868985, 0.38281417, 1)
+shader_parameter/palette_color_count = 8
+shader_parameter/palette_color_index_array = Vector4i(0, 1, 2, 3)
+shader_parameter/speed_stop = 0.7999999821184
+shader_parameter/fade_start = 0.9
+shader_parameter/x_sway_speed = 2.0
+shader_parameter/x_sway_amount = 40.0
+shader_parameter/rotate_with_sway_amount = 0.2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6hyui"]
+size = Vector2(304, 3)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vqy7y"]
+size = Vector2(304, 3)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u2bev"]
+size = Vector2(360, 3)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ikgco"]
+size = Vector2(3, 126)
+
+[node name="lv5" type="TileMapLayer" unique_id=1197923273]
+tile_map_data = PackedByteArray("AAAHAAkAAAAAAAAAAAAIAAkAAAABAAAAAAAJAAkAAAABAAAAAAAKAAkAAAABAAAAAAALAAkAAAABAAAAAAAMAAkAAAABAAAAAAANAAkAAAABAAAAAAAOAAkAAAABAAAAAAAPAAkAAAACAAAAAAAPAAoAAAACAAEAAAAPAAsAAAACAAEAAAAPAAwAAAACAAEAAAAPAA0AAAACAAEAAAAPAA4AAAACAAEAAAAHAAoAAAAAAAEAAAAHAAsAAAAAAAEAAAAHAAwAAAAAAAEAAAAHAA0AAAAAAAEAAAAHAA4AAAAAAAEAAAAIAAoAAAABAAEAAAAIAAsAAAABAAEAAAAIAAwAAAABAAEAAAAIAA0AAAABAAEAAAAIAA4AAAABAAEAAAAJAAoAAAABAAEAAAAJAAsAAAABAAEAAAAJAAwAAAABAAEAAAAJAA0AAAABAAEAAAAJAA4AAAABAAEAAAAKAAoAAAABAAEAAAAKAAsAAAABAAEAAAAKAAwAAAABAAEAAAAKAA0AAAABAAEAAAAKAA4AAAABAAEAAAALAAoAAAABAAEAAAALAAsAAAABAAEAAAALAAwAAAABAAEAAAALAA0AAAABAAEAAAALAA4AAAABAAEAAAAMAAoAAAABAAEAAAAMAAsAAAABAAEAAAAMAAwAAAABAAEAAAAMAA0AAAABAAEAAAAMAA4AAAABAAEAAAANAAoAAAABAAEAAAANAAsAAAABAAEAAAANAAwAAAABAAEAAAANAA0AAAABAAEAAAANAA4AAAABAAEAAAAOAAoAAAABAAEAAAAOAAsAAAABAAEAAAAOAAwAAAABAAEAAAAOAA0AAAABAAEAAAAOAA4AAAABAAEAAAATAAYAAAAAAAIAAAAUAAcAAAAAAAIAAAAVAAcAAAABAAIAAAAWAAcAAAABAAIAAAATAAUAAAAAAAAAAAAUAAUAAAABAAAAAAAVAAUAAAABAAAAAAAWAAUAAAAGAAIAAAAUAAYAAAAGAAEAAAAVAAYAAAABAAEAAAAWAAYAAAABAAEAAAAWAAQAAAAAAAEAAAAWAAMAAAAAAAEAAAAWAAIAAAAAAAEAAAAUAAIAAAACAAMAAAATAAIAAAAAAAMAAAANAP7/AAABAAMAAAAMAP7/AAAFAAMAAAAMAPv/AAACAAEAAAAMAPr/AAACAAAAAAAOAP7/AAACAAMAAAAMAP3/AAACAAEAAAAMAPz/AAACAAEAAAAJAP7/AAABAAMAAAAKAP7/AAAGAAMAAAAIAP7/AAAAAAMAAAAKAPr/AAAAAAAAAAAKAPv/AAAAAAEAAAAKAPz/AAAAAAEAAAAKAP3/AAAAAAEAAAALAP7/AAABAAIAAAALAP3/AAABAAEAAAALAPz/AAABAAEAAAALAPv/AAABAAEAAAALAPr/AAABAAAAAAATAPj/AAAAAAIAAAAPAPb/AAAAAAIAAAANAPP/AAAAAAIAAAAUAPj/AAABAAIAAAAVAPj/AAAGAAEAAAAWAPj/AAABAAEAAAAQAPb/AAABAAIAAAARAPb/AAABAAIAAAASAPb/AAABAAIAAAAOAPP/AAABAAIAAAAPAPX/AAAAAAEAAAAPAPT/AAAAAAEAAAATAPf/AAAAAAEAAAATAPb/AAAGAAEAAAAPAPP/AAAGAAEAAAANAPL/AAAAAAEAAAANAPH/AAAAAAEAAAANAPD/AAAAAAEAAAAEAPb/AAABAAIAABAIAPL/AAABAAEAABADAPb/AAAGAAEAABACAPb/AAACAAIAAAAHAPL/AAABAAEAABAGAPL/AAABAAEAABAFAPL/AAABAAEAABABAPj/AAAGAAEAABABAPf/AAACAAIAAAAEAPT/AAABAAEAABAEAPX/AAABAAEAABAEAPP/AAABAAEAABAIAPH/AAABAAEAABAIAPD/AAABAAEAABABAPb/AAAFAAEAAAAEAPL/AAABAAEAABACAPT/AAABAAEAABACAPP/AAAFAAIAAAACAPL/AAABAAAAAAACAPH/AAABAAEAABACAPD/AAABAAEAABABAPD/AAABAAEAABAAAPD/AAABAAEAABAAAPH/AAABAAEAABAAAPL/AAABAAAAAAAAAPP/AAABAAEAABAAAPT/AAABAAEAABAAAPX/AAABAAEAABAAAPb/AAABAAEAABAAAPf/AAAFAAEAAAAAAPj/AAACAAIAAAABAPX/AAABAAEAABABAPT/AAABAAEAABABAPP/AAABAAEAABABAPL/AAABAAAAAAABAPH/AAABAAEAABACAPX/AAAFAAEAAAADAPX/AAACAAIAAAADAPT/AAACAAEAAAADAPP/AAACAAEAAAADAPL/AAACAAAAAAADAPH/AAABAAEAABADAPD/AAABAAEAABAEAPD/AAABAAEAABAEAPH/AAABAAEAABAFAPH/AAABAAEAABAFAPD/AAABAAEAABAGAPD/AAABAAEAABAGAPH/AAABAAEAABAHAPH/AAABAAEAABAHAPD/AAABAAEAABAUAPL/AAABAAEAAAAUAPH/AAABAAEAAAAUAPD/AAABAAEAAAATAPD/AAABAAEAAAASAPD/AAAAAAEAAAARAPD/AAABAAEAAAAQAPD/AAABAAEAAAAPAPD/AAABAAEAAAAOAPD/AAABAAEAAAAOAPH/AAABAAEAAAAOAPL/AAABAAEAAAAPAPL/AAABAAEAAAAPAPH/AAABAAEAAAAQAPH/AAABAAEAAAAQAPL/AAABAAEAAAAQAPP/AAABAAEAAAAQAPT/AAABAAEAAAAQAPX/AAABAAEAAAARAPX/AAABAAEAAAARAPT/AAABAAEAAAARAPP/AAABAAEAAAARAPL/AAABAAEAAAARAPH/AAABAAEAAAASAPH/AAAAAAEAAAASAPL/AAAAAAIAAAASAPP/AAABAAEAAAASAPT/AAABAAEAAAASAPX/AAABAAEAAAATAPX/AAABAAEAAAATAPT/AAABAAEAAAATAPP/AAAAAAIAAAATAPL/AAAGAAEAAAATAPH/AAABAAEAAAAUAPP/AAAGAAEAAAAUAPT/AAAAAAIAAAAUAPX/AAABAAEAAAAUAPb/AAABAAEAAAAUAPf/AAABAAEAAAAVAPf/AAABAAEAAAAVAPb/AAABAAEAAAAVAPX/AAABAAEAAAAVAPT/AAABAAIAAAAVAPP/AAABAAEAAAAVAPL/AAABAAEAAAAVAPH/AAABAAEAAAAVAPD/AAABAAEAAAAWAPD/AAABAAEAAAAWAPH/AAABAAEAAAAWAPL/AAABAAEAAAAWAPP/AAABAAEAAAAWAPT/AAAGAAEAAAAWAPX/AAAAAAIAAAAWAPb/AAABAAEAAAAWAPf/AAABAAEAAAAVAP3/AAAAAAEAAAAVAPz/AAAAAAEAAAAVAPv/AAAAAAEAAAAVAPr/AAAAAAEAAAAVAPn/AAAAAAEAAAAWAP3/AAABAAEAAAAWAPz/AAABAAEAAAAWAPv/AAABAAEAAAAWAPr/AAABAAEAAAAWAPn/AAABAAEAAAAJAPD/AAAAAAEAABAJAPH/AAAAAAEAABAJAPL/AAAAAAEAABAJAPP/AAAAAAIAABAIAPP/AAABAAIAABAHAPP/AAAGAAEAABAGAPP/AAABAAEAABAFAPP/AAABAAEAABAHAPT/AAAAAAEAABAGAPT/AAABAAEAABAFAPT/AAABAAEAABAHAPX/AAAAAAEAABAGAPX/AAABAAEAABAFAPX/AAABAAEAABAHAPb/AAAAAAIAABAGAPb/AAABAAIAABAFAPb/AAABAAIAABADAPf/AAAAAAEAABACAPf/AAABAAEAABADAPj/AAAAAAIAABACAPj/AAABAAIAABABAPn/AAAAAAEAABAAAPn/AAABAAEAABABAPr/AAAAAAEAABAAAPr/AAABAAEAABABAPv/AAAAAAEAABAAAPv/AAABAAEAABABAPz/AAAAAAEAABAAAPz/AAABAAEAABABAP3/AAAAAAEAABAAAP3/AAABAAEAABABAP7/AAACAAEAAAAAAP7/AAABAAEAABABAP//AAACAAEAAAAAAP//AAABAAEAABABAAAAAAACAAIAAAAAAAAAAAAGAAEAABAAAAEAAAAAAAEAABADAAIAAAAAAAMAABACAAIAAAACAAMAABAAAAIAAAAAAAEAABAAAAMAAAAAAAEAABAAAAQAAAAAAAEAABADAAUAAAAAAAAAABACAAUAAAABAAAAABABAAUAAAABAAAAABAAAAUAAAAGAAIAABADAAYAAAAAAAIAABACAAYAAAAGAAEAABABAAYAAAABAAEAABAAAAYAAAABAAEAABACAAcAAAAAAAIAABABAAcAAAABAAIAABAAAAcAAAABAAIAABAUAPz/AAAAAAIAAAATAPr/AAAAAAAAAAATAPv/AAAAAAIAAAAUAPr/AAABAAAAAAAUAPv/AAAGAAEAAAACAPv/AAACAAIAAAADAPr/AAACAAIAAAAEAPn/AAACAAIAAAACAPr/AAAFAAEAAAADAPn/AAAFAAEAAAAEAPj/AAACAAAAAAACAPn/AAABAAEAAAAAAAwAAAACAAIAAAABAAsAAAACAAIAAAABAAoAAAACAAAAAAAAAAoAAAABAAAAAAAAAAsAAAAFAAEAAAAWAAkAAAAAAAAAAAAVAAoAAAAAAAAAAAAUAAsAAAAAAAAAAAAUAAwAAAAAAAEAAAAUAA0AAAAAAAIAAAAVAA4AAAAAAAIAAAAWAA4AAAABAAIAAAAVAA0AAAAGAAEAAAAVAAsAAAAGAAIAAAAWAAoAAAAGAAIAAAAWAA0AAAABAAEAAAAWAAwAAAABAAEAAAAWAAsAAAABAAEAAAAVAAwAAAABAAEAAAAVAP7/AAAAAAEAAAAVAP//AAAAAAEAAAAWAP7/AAAAAAAAAAAWAP//AAAAAAIAAAAWAAAAAAAGAAEAAAAVAAAAAAAAAAIAAAAWAAEAAAAAAAEAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1989342568]
+process_mode = 3
+position = Vector2(180, 120)
+script = SubResource("GDScript_6nsgw")
+
+[node name="transition cooldown" type="Timer" parent="Camera2D" unique_id=1353381878]
+process_mode = 3
+wait_time = 1.5999999999999999
+one_shot = true
+
+[node name="decoration behind player" type="TileMapLayer" parent="." unique_id=413175270]
+tile_map_data = PackedByteArray("AAAKAAcAAAAAAAAAAAAKAAgAAAAAAAEAAAALAAcAAAABAAAAAAALAAgAAAABAAEAAAAIAAgAAAADAAIAAAAKAPj/AAAAAAAAAAAKAPn/AAAAAAEAAAALAPj/AAABAAAAAAALAPn/AAABAAEAAAANAP3/AAADAAEAAAABAAQAAAADAAEAAAADAAcAAAADAAEAAFABAAEAAAADAAEAAFACAPn/AAADAAEAAFAEAPf/AAADAAAAAAAIAPT/AAADAAEAAFAOAPT/AAADAAEAADASAPf/AAADAAEAADAUAPn/AAADAAAAABAVAAEAAAADAAEAADATAAcAAAADAAEAADAVAAQAAAADAAEAAGAJAP3/AAADAAEAAGACAPz/AAADAAEAAFADAPv/AAADAAEAAFAEAPr/AAADAAEAAFABAPj/AAADAAEAAFACAPf/AAADAAEAAFADAPb/AAADAAEAAFAVAPX/AAADAAEAAEATAPT/AAADAAEAAEASAPP/AAADAAEAAEAWAPb/AAADAAEAAEATAPz/AAADAAEAAEAVAPf/AAACAAIAAAAEAPD/AAACAAEAAAAAAPz/AAACAAIAAAAUAAoAAAADAAEAABAVAAkAAAADAAEAABAWAAgAAAADAAEAABAUAA4AAAADAAEAADABAAwAAAADAAEAACATAAQAAAAEAAIAAAAWAAwAAAACAAEAAAAKAA0AAAACAAIAAAABAAYAAAACAAIAAAAMAPn/AAADAAIAAAAIAP3/AAAFAAIAAAA=")
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="grass" type="AnimatedSprite2D" parent="decoration behind player" unique_id=1720389745]
+position = Vector2(24, 152)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+frame_progress = 0.85716486
+
+[node name="grass2" type="AnimatedSprite2D" parent="decoration behind player" unique_id=250803913]
+position = Vector2(216, 136)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+frame_progress = 0.85716486
+
+[node name="player" parent="." unique_id=1161442682 instance=ExtResource("4_exu2k")]
+position = Vector2(184, 136)
+jump_pad_height = -290.0
+
+[node name="exit" type="Area2D" parent="." unique_id=1597129843]
+process_mode = 3
+script = ExtResource("5_1nfh6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="exit" unique_id=1711921679]
+process_mode = 3
+position = Vector2(184, -104)
+shape = SubResource("RectangleShape2D_4l74e")
+
+[node name="decoration before player" type="TileMapLayer" parent="." unique_id=1940018173]
+tile_map_data = PackedByteArray("AAAUAAEAAAAFAAIAAAADAAcAAAAAAAMAAAADAPv/AAAAAAMAAAANAPT/AAAAAAMAAAAWAPb/AAAAAAMAAAA=")
+tile_set = SubResource("TileSet_4l74e")
+
+[node name="grass" type="AnimatedSprite2D" parent="decoration before player" unique_id=283311260]
+position = Vector2(216, 152)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+frame_progress = 0.85716486
+
+[node name="grass2" type="AnimatedSprite2D" parent="decoration before player" unique_id=1525418471]
+position = Vector2(312, -104)
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+autoplay = "default"
+frame_progress = 0.85716486
+
+[node name="snow" type="GPUParticles2D" parent="." unique_id=1767250265]
+position = Vector2(0, -256)
+amount = 768
+lifetime = 19.0
+visibility_rect = Rect2(0, 0, 976, 560)
+process_material = SubResource("ShaderMaterial_yf5fn")
+
+[node name="snow2" type="GPUParticles2D" parent="." unique_id=138072022]
+show_behind_parent = true
+position = Vector2(0, -256)
+amount = 544
+lifetime = 21.0
+visibility_rect = Rect2(0, 0, 956, 560)
+process_material = SubResource("ShaderMaterial_6h4se")
+
+[node name="corridors" type="Node2D" parent="." unique_id=977875624]
+process_mode = 3
+
+[node name="Area2D" type="Area2D" parent="corridors" unique_id=1304388509]
+process_mode = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D" unique_id=370714254]
+position = Vector2(184, 1.5)
+shape = SubResource("RectangleShape2D_6hyui")
+
+[node name="Area2D2" type="Area2D" parent="corridors" unique_id=1954125711]
+process_mode = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D2" unique_id=54385332]
+position = Vector2(184, -2.5)
+shape = SubResource("RectangleShape2D_vqy7y")
+
+[node name="death box" type="Area2D" parent="." unique_id=1618077006]
+process_mode = 3
+script = ExtResource("7_jqx3d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="death box" unique_id=895686602]
+process_mode = 3
+position = Vector2(180, 240)
+shape = SubResource("RectangleShape2D_u2bev")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="death box" unique_id=565382955]
+position = Vector2(1.5, 175)
+shape = SubResource("RectangleShape2D_ikgco")
+
+[node name="jump pads" type="Node2D" parent="." unique_id=911083582]
+
+[node name="jump pad" parent="jump pads" unique_id=1114987389 instance=ExtResource("8_d55f4")]
+position = Vector2(248, 136)
+
+[node name="jump pad2" parent="jump pads" unique_id=819015836 instance=ExtResource("8_d55f4")]
+position = Vector2(120, 136)
+
+[node name="jump pad3" parent="jump pads" unique_id=332769308 instance=ExtResource("8_d55f4")]
+position = Vector2(344, 72)
+
+[node name="jump pad4" parent="jump pads" unique_id=458462389 instance=ExtResource("8_d55f4")]
+position = Vector2(312, 24)
+
+[node name="jump pad5" parent="jump pads" unique_id=293045311 instance=ExtResource("8_d55f4")]
+position = Vector2(216, -40)
+
+[node name="jump pad6" parent="jump pads" unique_id=439119120 instance=ExtResource("8_d55f4")]
+position = Vector2(152, -40)
+
+[node name="jump pad7" parent="jump pads" unique_id=1230840020 instance=ExtResource("8_d55f4")]
+position = Vector2(24, 72)
+
+[node name="jump pad8" parent="jump pads" unique_id=20473585 instance=ExtResource("8_d55f4")]
+position = Vector2(56, 24)
+
+[connection signal="timeout" from="Camera2D/transition cooldown" to="Camera2D" method="_on_transition_cooldown_timeout"]
+[connection signal="death" from="player" to="player" method="_on_death"]
+[connection signal="body_entered" from="exit" to="exit" method="_on_body_entered"]
+[connection signal="body_entered" from="corridors/Area2D" to="Camera2D" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="corridors/Area2D" to="Camera2D" method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="corridors/Area2D2" to="Camera2D" method="_on_area_2d_2_body_entered"]
+[connection signal="body_exited" from="corridors/Area2D2" to="Camera2D" method="_on_area_2d_2_body_exited"]
+[connection signal="body_entered" from="death box" to="death box" method="_on_body_entered"]
