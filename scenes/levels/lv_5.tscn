@@ -396,11 +396,11 @@ position = Vector2(184, -104)
 shape = SubResource("RectangleShape2D_4l74e")
 
 [node name="decoration before player" type="TileMapLayer" parent="." unique_id=1940018173]
-tile_map_data = PackedByteArray("AAAUAAEAAAAFAAIAAAADAAcAAAAAAAMAAAADAPv/AAAAAAMAAAANAPT/AAAAAAMAAAAWAPb/AAAAAAMAAAA=")
+tile_map_data = PackedByteArray("AAAUAAEAAAAFAAIAAAADAAcAAAAAAAMAAAADAPv/AAAAAAMAAAANAPT/AAAAAAMAAAAWAPb/AAAAAAMAAAAVAAkAAAAFAAIAAAA=")
 tile_set = SubResource("TileSet_4l74e")
 
 [node name="grass" type="AnimatedSprite2D" parent="decoration before player" unique_id=283311260]
-position = Vector2(216, 152)
+position = Vector2(48, 72)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame_progress = 0.85716486
