@@ -240,7 +240,7 @@ animations = [{
 size = Vector2(8, 11)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2gdjj"]
-size = Vector2(8, 11)
+size = Vector2(8, 10.738096)
 
 [node name="player" type="CharacterBody2D" unique_id=1161442682]
 process_mode = 3
@@ -266,7 +266,7 @@ shape = SubResource("RectangleShape2D_qhqgy")
 [node name="hitbox" type="Area2D" parent="." unique_id=615122378]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitbox" unique_id=1537196712]
-position = Vector2(0, -1.5)
+position = Vector2(0, -1.6374997)
 scale = Vector2(1.05, 1.05)
 shape = SubResource("RectangleShape2D_2gdjj")
 

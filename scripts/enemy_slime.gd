@@ -9,14 +9,16 @@ extends CharacterBody2D;
 @export var gravity: float;
 @export var max_gravity: float;
 var dead: bool = false;
-var direction: int = 0; # 0 = left  |  1 = right;
+@export var on_screen: bool = false;
+@export var direction: int = 0; # 0 = left  |  1 = right;
 
 signal death;
 
 func _physics_process(delta: float) -> void:
-	moveing(delta);
-	falling(delta);
-	animation();
+	if (on_screen == true):
+		moveing(delta);
+		falling(delta);
+		animation();
 
 func moveing(delta: float) -> void:
 	move_and_slide();
@@ -63,3 +65,11 @@ func _on_death() -> void:
 
 func _on_animations_animation_finished() -> void:
 	queue_free()
+
+
+func _on_visible_on_screen_notifier_2d_screen_entered() -> void:
+	on_screen = true;
+
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	on_screen = false;

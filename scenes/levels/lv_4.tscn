@@ -312,10 +312,10 @@ shader_parameter/x_sway_speed = 2.0
 shader_parameter/x_sway_amount = 40.0
 shader_parameter/rotate_with_sway_amount = 0.2
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ytcpm"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eavj7"]
 size = Vector2(1, 96)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6nsgw"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lcfjs"]
 size = Vector2(1, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exu2k"]
@@ -324,7 +324,7 @@ size = Vector2(1, 48)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wkw66"]
 size = Vector2(1, 48)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_mglh3"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y8nj5"]
 size = Vector2(80, 3)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ikgco"]
@@ -333,7 +333,7 @@ size = Vector2(3, 126)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2pq4r"]
 size = Vector2(32, 4)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_oxpld"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fi0f6"]
 size = Vector2(192, 5)
 
 [node name="lv4" type="TileMapLayer" unique_id=1197923273]
@@ -429,14 +429,14 @@ process_mode = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D" unique_id=370714254]
 position = Vector2(359, 112)
-shape = SubResource("RectangleShape2D_ytcpm")
+shape = SubResource("RectangleShape2D_eavj7")
 
 [node name="Area2D2" type="Area2D" parent="corridors" unique_id=1954125711]
 process_mode = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D2" unique_id=54385332]
 position = Vector2(361, 112)
-shape = SubResource("RectangleShape2D_6nsgw")
+shape = SubResource("RectangleShape2D_lcfjs")
 
 [node name="Area2D3" type="Area2D" parent="corridors" unique_id=660397057]
 process_mode = 3
@@ -459,7 +459,7 @@ script = ExtResource("7_qicli")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="death box" unique_id=895686602]
 process_mode = 3
 position = Vector2(552, 240)
-shape = SubResource("RectangleShape2D_mglh3")
+shape = SubResource("RectangleShape2D_y8nj5")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="death box" unique_id=565382955]
 position = Vector2(1.5, 175)
@@ -473,13 +473,12 @@ shape = SubResource("RectangleShape2D_2pq4r")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="collision for needed purposes" unique_id=766149006]
 position = Vector2(336, 162.5)
-shape = SubResource("RectangleShape2D_oxpld")
+shape = SubResource("RectangleShape2D_fi0f6")
 
 [node name="jump pad" parent="." unique_id=1114987389 instance=ExtResource("8_oxpld")]
 position = Vector2(496, 152)
 
 [connection signal="timeout" from="Camera2D/transition cooldown" to="Camera2D" method="_on_transition_cooldown_timeout"]
-[connection signal="death" from="player" to="player" method="_on_death"]
 [connection signal="body_entered" from="exit" to="exit" method="_on_body_entered"]
 [connection signal="body_entered" from="corridors/Area2D" to="Camera2D" method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="corridors/Area2D" to="Camera2D" method="_on_area_2d_body_exited"]
