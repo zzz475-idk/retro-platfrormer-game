@@ -3,6 +3,8 @@ extends CharacterBody2D;
 @onready var animations: AnimatedSprite2D = $animations;
 @onready var raycast_right: RayCast2D = $"raycast right";
 @onready var raycast_left: RayCast2D = $"raycast left";
+@onready var raycast_right_up: RayCast2D = $"raycast right up";
+@onready var raycast_left_up: RayCast2D = $"raycast left up";
 @onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D;
 
 @export var speed: float;
@@ -25,10 +27,17 @@ func _physics_process(delta: float) -> void:
 func moveing(delta: float) -> void:
 	move_and_slide();
 	
+	
 	if (raycast_left.get_collider() == null):
 		direction = 1;
 	elif (raycast_right.get_collider() == null):
 		direction = 0;
+	elif (raycast_left_up.get_collider() != null):
+		if (raycast_left_up.get_collider() != get_tree().get_first_node_in_group("player")):
+			direction = 1;
+	elif (raycast_right_up.get_collider() != null):
+		if (raycast_right_up.get_collider() != get_tree().get_first_node_in_group("player")):
+			direction = 0;
 	
 	if (dead == false):
 		if (direction == 0):

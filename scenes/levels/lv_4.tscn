@@ -312,17 +312,17 @@ shader_parameter/x_sway_speed = 2.0
 shader_parameter/x_sway_amount = 40.0
 shader_parameter/rotate_with_sway_amount = 0.2
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_eavj7"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h7uko"]
 size = Vector2(1, 96)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lcfjs"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2kqjn"]
 size = Vector2(1, 96)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_exu2k"]
-size = Vector2(1, 48)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dmnhl"]
+size = Vector2(1, 64)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wkw66"]
-size = Vector2(1, 48)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g10v6"]
+size = Vector2(1, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y8nj5"]
 size = Vector2(80, 3)
@@ -429,28 +429,28 @@ process_mode = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D" unique_id=370714254]
 position = Vector2(359, 112)
-shape = SubResource("RectangleShape2D_eavj7")
+shape = SubResource("RectangleShape2D_h7uko")
 
 [node name="Area2D2" type="Area2D" parent="corridors" unique_id=1954125711]
 process_mode = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D2" unique_id=54385332]
 position = Vector2(361, 112)
-shape = SubResource("RectangleShape2D_lcfjs")
+shape = SubResource("RectangleShape2D_2kqjn")
 
 [node name="Area2D3" type="Area2D" parent="corridors" unique_id=660397057]
 process_mode = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D3" unique_id=1893668581]
 position = Vector2(719, 104)
-shape = SubResource("RectangleShape2D_exu2k")
+shape = SubResource("RectangleShape2D_dmnhl")
 
 [node name="Area2D4" type="Area2D" parent="corridors" unique_id=518651199]
 process_mode = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D4" unique_id=774104922]
 position = Vector2(722, 104)
-shape = SubResource("RectangleShape2D_wkw66")
+shape = SubResource("RectangleShape2D_g10v6")
 
 [node name="death box" type="Area2D" parent="." unique_id=1618077006]
 process_mode = 3

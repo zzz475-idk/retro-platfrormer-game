@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://dgyhxhs5pwp2f"]
+
+[ext_resource type="Texture2D" uid="uid://be2cdbmluomm6" path="res://sprites/items/key/key1.png" id="1_midqh"]
+[ext_resource type="Texture2D" uid="uid://qixjr6fauxvk" path="res://sprites/items/key/key2.png" id="2_bu8ts"]
+[ext_resource type="Texture2D" uid="uid://cll7ekmn1pgr4" path="res://sprites/items/key/key3.png" id="3_4oglw"]
+[ext_resource type="Texture2D" uid="uid://8itfj7cgvjhk" path="res://sprites/items/key/key4.png" id="4_plm0p"]
+[ext_resource type="Texture2D" uid="uid://c4qbxjpjbspkb" path="res://sprites/items/key/key5.png" id="5_11q70"]
+[ext_resource type="Texture2D" uid="uid://7gmghrn7hfia" path="res://sprites/items/key/key6.png" id="6_xrs3s"]
+[ext_resource type="Texture2D" uid="uid://bmwfty7e0jl0" path="res://sprites/items/key/key7.png" id="7_aqh0b"]
+[ext_resource type="Texture2D" uid="uid://dvulk56j0dal1" path="res://sprites/items/key/key8.png" id="8_fw5uf"]
+[ext_resource type="Texture2D" uid="uid://dgr7b85c8qyok" path="res://sprites/items/key/key9.png" id="9_obeno"]
+[ext_resource type="Texture2D" uid="uid://bsiqjvtccdsxa" path="res://sprites/items/key/key10.png" id="10_udwwn"]
+[ext_resource type="Texture2D" uid="uid://cxnnsx0sovh0f" path="res://sprites/items/key/key11.png" id="11_bmwd0"]
+[ext_resource type="Texture2D" uid="uid://cs4afv6h3fhr" path="res://sprites/items/key/key12.png" id="12_tbsev"]
+[ext_resource type="Texture2D" uid="uid://bpn4xx08mwbk6" path="res://sprites/items/key/key13.png" id="13_c562q"]
+[ext_resource type="Texture2D" uid="uid://ciauf0y2rt4s6" path="res://sprites/items/key/key14.png" id="14_4j6cc"]
+[ext_resource type="Texture2D" uid="uid://byif8bgpyhxmr" path="res://sprites/items/key/key15.png" id="15_f82af"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iqk5x"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("1_midqh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_bu8ts")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_4oglw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_plm0p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_11q70")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_xrs3s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_aqh0b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_fw5uf")
+}, {
+"duration": 2.0,
+"texture": ExtResource("9_obeno")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_udwwn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_bmwd0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_tbsev")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_c562q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_4j6cc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_f82af")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 16.0
+}]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=1918548928]
+sprite_frames = SubResource("SpriteFrames_iqk5x")
+autoplay = "default"
+frame_progress = 0.021213254

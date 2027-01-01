@@ -320,10 +320,10 @@ size = Vector2(1, 64)
 size = Vector2(1, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exu2k"]
-size = Vector2(1, 48)
+size = Vector2(1, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wkw66"]
-size = Vector2(1, 48)
+size = Vector2(1, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mglh3"]
 size = Vector2(62, 3)
@@ -423,14 +423,14 @@ shape = SubResource("RectangleShape2D_6nsgw")
 process_mode = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D3" unique_id=1893668581]
-position = Vector2(719, 104)
+position = Vector2(719, 80)
 shape = SubResource("RectangleShape2D_exu2k")
 
 [node name="Area2D4" type="Area2D" parent="corridors" unique_id=518651199]
 process_mode = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="corridors/Area2D4" unique_id=774104922]
-position = Vector2(722, 104)
+position = Vector2(722, 80)
 shape = SubResource("RectangleShape2D_wkw66")
 
 [node name="death box" type="Area2D" parent="." unique_id=1618077006]
