@@ -22,7 +22,7 @@ func _physics_process(delta: float) -> void:
 	if (on_screen == true):
 		moveing(delta);
 		falling(delta);
-		animation();
+	animation();
 
 func moveing(delta: float) -> void:
 	move_and_slide();

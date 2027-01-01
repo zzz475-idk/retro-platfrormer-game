@@ -214,7 +214,7 @@ func _on_body_entered(body: CharacterBody2D) -> void:
 		player.can_move = false;
 		DeathScreen.play_death_animation(false);
 		await(get_tree().create_timer(1.0).timeout);
-		get_tree().change_scene_to_file(\"res://scenes/levels/lv_5.tscn\");
+		get_tree().change_scene_to_file(\"res://scenes/levels/lv_7.tscn\");
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4l74e"]
@@ -320,10 +320,10 @@ size = Vector2(1, 64)
 size = Vector2(1, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_exu2k"]
-size = Vector2(1, 64)
+size = Vector2(1, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wkw66"]
-size = Vector2(1, 64)
+size = Vector2(1, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mglh3"]
 size = Vector2(62, 3)
@@ -398,7 +398,7 @@ process_material = SubResource("ShaderMaterial_2pq4r")
 [node name="snow2" type="GPUParticles2D" parent="." unique_id=2129729423]
 show_behind_parent = true
 amount = 272
-lifetime = 9.0
+lifetime = 12.0
 visibility_rect = Rect2(0, 0, 956, 240)
 process_material = SubResource("ShaderMaterial_oxpld")
 

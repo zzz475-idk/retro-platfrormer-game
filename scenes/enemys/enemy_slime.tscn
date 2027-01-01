@@ -118,7 +118,7 @@ target_position = Vector2(0, 3)
 
 [node name="raycast right up" type="RayCast2D" parent="." unique_id=692445634]
 position = Vector2(3, 0)
-target_position = Vector2(4, 0)
+target_position = Vector2(3, 0)
 
 [node name="raycast left" type="RayCast2D" parent="." unique_id=1263613334]
 position = Vector2(-3, 0)
@@ -126,7 +126,7 @@ target_position = Vector2(0, 3)
 
 [node name="raycast left up" type="RayCast2D" parent="." unique_id=524613526]
 position = Vector2(-3, 0)
-target_position = Vector2(-4, 0)
+target_position = Vector2(-3, 0)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=82231771]
 
