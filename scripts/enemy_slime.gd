@@ -3,14 +3,16 @@ extends CharacterBody2D;
 @onready var animations: AnimatedSprite2D = $animations;
 @onready var raycast_right: RayCast2D = $"raycast right";
 @onready var raycast_left: RayCast2D = $"raycast left";
+@onready var collision_shape_2d: CollisionShape2D = $CollisionShape2D;
 
 @export var speed: float;
 @export var jump_pad_height: float;
 @export var gravity: float;
 @export var max_gravity: float;
-var dead: bool = false;
 @export var on_screen: bool = false;
 @export var direction: int = 0; # 0 = left  |  1 = right;
+var dead: bool = false;
+var can_fall: bool = true;
 
 signal death;
 
@@ -38,8 +40,9 @@ func moveing(delta: float) -> void:
 
 func falling(delta: float) -> void:
 	
-	gravity = lerp(gravity, max_gravity, 12.0 * delta);
-	velocity.y += gravity;
+	if (can_fall == true):
+		gravity = lerp(gravity, max_gravity, 12.0 * delta);
+		velocity.y += gravity;
 
 func animation() -> void:
 	if (dead == false):
@@ -59,6 +62,8 @@ func _on_area_2d_body_entered(body: CharacterBody2D) -> void:
 			death.emit();
 			if (body.get("enemy_bounce_height")):
 					body.velocity.y = body.enemy_bounce_height;
+					collision_shape_2d.queue_free();
+					can_fall = false;
 
 func _on_death() -> void:
 	dead = true;
@@ -66,10 +71,8 @@ func _on_death() -> void:
 func _on_animations_animation_finished() -> void:
 	queue_free()
 
-
 func _on_visible_on_screen_notifier_2d_screen_entered() -> void:
 	on_screen = true;
-
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	on_screen = false;
