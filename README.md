@@ -18,5 +18,6 @@ how to play:
 
 
 
+<img width="1920" height="1080" alt="{E20BBE92-6004-4712-8B0E-67E6A7F57B0F}" src="https://github.com/user-attachments/assets/d62b6eca-f01d-4471-ac69-bc884173bb02" />
 
 
