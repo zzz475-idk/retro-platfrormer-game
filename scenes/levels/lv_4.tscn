@@ -202,7 +202,7 @@ animations = [{
 "speed": 4.0
 }]
 
-[sub_resource type="GDScript" id="GDScript_mglh3"]
+[sub_resource type="GDScript" id="GDScript_v0w4i"]
 script/source = "extends Area2D;
 
 
@@ -213,7 +213,7 @@ func _on_body_entered(body: CharacterBody2D) -> void:
 		player.can_move = false;
 		DeathScreen.play_death_animation(false);
 		await(get_tree().create_timer(1.0).timeout);
-		get_tree().change_scene_to_file(\"res://scenes/levels/lv_7.tscn\");
+		get_tree().change_scene_to_file(\"res://scenes/levels/lv_5.tscn\");
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4l74e"]
@@ -385,7 +385,7 @@ position = Vector2(56, 152)
 
 [node name="exit" type="Area2D" parent="." unique_id=1597129843]
 process_mode = 3
-script = SubResource("GDScript_mglh3")
+script = SubResource("GDScript_v0w4i")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="exit" unique_id=1711921679]
 process_mode = 3
