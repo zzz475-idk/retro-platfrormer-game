@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://cg6adm7atm7gp"]
+
+[ext_resource type="Script" uid="uid://dnoh77dicg2qo" path="res://scripts/door.gd" id="1_uvdjg"]
+[ext_resource type="Texture2D" uid="uid://butl38dl8lo2n" path="res://sprites/door/door1.png" id="2_ykb3b"]
+[ext_resource type="Texture2D" uid="uid://xolj6gkyqn33" path="res://sprites/door/door2.png" id="3_ali40"]
+[ext_resource type="Texture2D" uid="uid://cr4yk3a1k5fwq" path="res://sprites/door/door3.png" id="4_dmmdo"]
+[ext_resource type="Texture2D" uid="uid://dsw6snasd7o26" path="res://sprites/door/door4.png" id="5_8m42n"]
+[ext_resource type="Texture2D" uid="uid://ckey1ejg7jom3" path="res://sprites/door/door5.png" id="6_8x4x6"]
+[ext_resource type="Texture2D" uid="uid://dnpvqretpbu3e" path="res://sprites/door/door6.png" id="7_v3jke"]
+[ext_resource type="Texture2D" uid="uid://cmfdeo2crffvk" path="res://sprites/door/door7.png" id="8_bkhgf"]
+[ext_resource type="Texture2D" uid="uid://dslofd7kmts5c" path="res://sprites/door/door8.png" id="9_2wcyy"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uvdjg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ykb3b")
+}],
+"loop": 1,
+"name": &"close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("2_ykb3b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ali40")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_dmmdo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_8m42n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_8x4x6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_v3jke")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_bkhgf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_2wcyy")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 14.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_83dcw"]
+size = Vector2(9, 32)
+
+[node name="door" type="StaticBody2D" unique_id=1838652221]
+script = ExtResource("1_uvdjg")
+
+[node name="animations" type="AnimatedSprite2D" parent="." unique_id=1619529433]
+sprite_frames = SubResource("SpriteFrames_uvdjg")
+animation = &"close"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1634843237]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_83dcw")
