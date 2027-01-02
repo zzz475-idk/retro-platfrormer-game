@@ -4,10 +4,18 @@
 [ext_resource type="Script" uid="uid://qcrju4mstmyf" path="res://scripts/lv_1 camera.gd" id="2_y8nj5"]
 [ext_resource type="Texture2D" uid="uid://bsicgqdkehs7r" path="res://sprites/tileset decoration.png" id="3_bpdpg"]
 [ext_resource type="PackedScene" uid="uid://4jeo1bb6dxyq" path="res://scenes/player.tscn" id="4_0klj8"]
+[ext_resource type="Texture2D" uid="uid://b1dmcuu8d6qxp" path="res://sprites/water/water1.png" id="4_v0w4i"]
 [ext_resource type="Shader" uid="uid://c2d24xowju6fh" path="res://shaders/snow.gdshader" id="5_fh3q6"]
+[ext_resource type="Texture2D" uid="uid://5ejwbp5h42i3" path="res://sprites/water/water2.png" id="5_l1hm7"]
 [ext_resource type="Script" uid="uid://dnwtghidjbra1" path="res://scripts/death_box.gd" id="6_ncxk3"]
+[ext_resource type="Texture2D" uid="uid://col67bsqckkns" path="res://sprites/water/water3.png" id="6_xk5hf"]
 [ext_resource type="PackedScene" uid="uid://da1qs5tun2owv" path="res://scenes/jump_pad.tscn" id="7_3861b"]
 [ext_resource type="PackedScene" uid="uid://deiv1a52got1s" path="res://scenes/enemys/enemy_slime.tscn" id="7_fi0f6"]
+[ext_resource type="Texture2D" uid="uid://bh0k1ixt8e4ic" path="res://sprites/water/water4.png" id="7_kvtym"]
+[ext_resource type="Texture2D" uid="uid://bxmgwk6nt2j74" path="res://sprites/water/water5.png" id="8_e3sbn"]
+[ext_resource type="Texture2D" uid="uid://dflk38ucryqt4" path="res://sprites/water/water6.png" id="9_wjsf7"]
+[ext_resource type="Texture2D" uid="uid://fgdnosje3ql3" path="res://sprites/water/water7.png" id="10_5ksgx"]
+[ext_resource type="Texture2D" uid="uid://bsuac1ynr7jvx" path="res://sprites/water/water8.png" id="11_c6oxu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8v11x"]
 texture = ExtResource("1_fi0f6")
@@ -203,6 +211,38 @@ animations = [{
 "speed": 4.0
 }]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_v4w20"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_v0w4i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_l1hm7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_xk5hf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_kvtym")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_e3sbn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_wjsf7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_5ksgx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_c6oxu")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
 [sub_resource type="GDScript" id="GDScript_mglh3"]
 script/source = "extends Area2D;
 
@@ -360,6 +400,116 @@ position = Vector2(624, 88)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 autoplay = "default"
 frame_progress = 0.85716486
+
+[node name="water" type="AnimatedSprite2D" parent="decoration behind player" unique_id=178673842]
+position = Vector2(168, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water2" type="AnimatedSprite2D" parent="decoration behind player" unique_id=1523747396]
+position = Vector2(184, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water3" type="AnimatedSprite2D" parent="decoration behind player" unique_id=1208110046]
+position = Vector2(200, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water4" type="AnimatedSprite2D" parent="decoration behind player" unique_id=1736083311]
+position = Vector2(216, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water5" type="AnimatedSprite2D" parent="decoration behind player" unique_id=584573544]
+position = Vector2(232, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water6" type="AnimatedSprite2D" parent="decoration behind player" unique_id=105268305]
+position = Vector2(248, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water7" type="AnimatedSprite2D" parent="decoration behind player" unique_id=783073279]
+position = Vector2(264, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water8" type="AnimatedSprite2D" parent="decoration behind player" unique_id=401535339]
+position = Vector2(616, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water9" type="AnimatedSprite2D" parent="decoration behind player" unique_id=1722216750]
+position = Vector2(632, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water10" type="AnimatedSprite2D" parent="decoration behind player" unique_id=2107289580]
+position = Vector2(648, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water11" type="AnimatedSprite2D" parent="decoration behind player" unique_id=1047628202]
+position = Vector2(664, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water12" type="AnimatedSprite2D" parent="decoration behind player" unique_id=356117063]
+position = Vector2(680, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water13" type="AnimatedSprite2D" parent="decoration behind player" unique_id=647285606]
+position = Vector2(696, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water14" type="AnimatedSprite2D" parent="decoration behind player" unique_id=349672456]
+position = Vector2(808, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water15" type="AnimatedSprite2D" parent="decoration behind player" unique_id=1754844464]
+position = Vector2(824, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water16" type="AnimatedSprite2D" parent="decoration behind player" unique_id=898581524]
+position = Vector2(840, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water17" type="AnimatedSprite2D" parent="decoration behind player" unique_id=1748068750]
+position = Vector2(856, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water18" type="AnimatedSprite2D" parent="decoration behind player" unique_id=717381713]
+position = Vector2(872, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water19" type="AnimatedSprite2D" parent="decoration behind player" unique_id=1916943059]
+position = Vector2(888, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water20" type="AnimatedSprite2D" parent="decoration behind player" unique_id=14720004]
+position = Vector2(904, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water21" type="AnimatedSprite2D" parent="decoration behind player" unique_id=1001848862]
+position = Vector2(920, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
+
+[node name="water22" type="AnimatedSprite2D" parent="decoration behind player" unique_id=177699473]
+position = Vector2(936, 224)
+sprite_frames = SubResource("SpriteFrames_v4w20")
+autoplay = "default"
 
 [node name="player" parent="." unique_id=1161442682 instance=ExtResource("4_0klj8")]
 position = Vector2(56, 152)
