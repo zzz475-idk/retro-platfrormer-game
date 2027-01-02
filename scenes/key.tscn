@@ -76,7 +76,7 @@ size = Vector2(9, 7)
 [node name="key" type="AnimatedSprite2D" unique_id=1918548928]
 sprite_frames = SubResource("SpriteFrames_iqk5x")
 autoplay = "default"
-frame_progress = 0.40544745
+frame_progress = 0.80502445
 script = ExtResource("16_bu8ts")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=373256863]
